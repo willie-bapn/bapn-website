@@ -1,32 +1,58 @@
 ---
+// Sign-up in three steps: programme, player, review. No accounts and no
+// payment: the form goes to BAPN (Netlify Forms) and the coaches reply.
+// Without JavaScript every step shows as one long form and still submits.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { memberships, programs, site } from '../data/site';
-import heroPhoto from '../assets/photos/p12.jpg';
+import { memberships, programs, site, trialNote } from '../data/site';
+import { policyMeta, sections } from '../data/policies';
+import heroPhoto from '../assets/photos/coach-junior.jpg';
+
+const juniors = programs.filter((p) => p.group === 'junior');
+const adults = programs.filter((p) => p.group === 'adult');
+const groupLabel = (p: (typeof programs)[number]) => `${p.code} – ${p.level}`;
+const unsure = 'Not sure – need coaching advice';
+
+const types = [
+  { value: 'Junior Development', key: 'junior', hint: 'From age 7 · four groups' },
+  { value: 'Adult Badminton', key: 'adult', hint: 'Social, club and rep squads' },
+  { value: 'Private Coaching', key: 'private', hint: 'One to one, from $50' },
+  { value: 'Holiday Camp', key: 'camp', hint: 'Ages 7+ · school holidays' },
+  { value: 'Saturday Social Club', key: 'social', hint: 'Open play, Saturday nights' },
+];
+const experience = [
+  'New to badminton',
+  'Plays socially',
+  'Plays for school or club',
+  'Competes at representative level',
+];
+const allGroups = [...juniors, ...adults].map(groupLabel);
+const extraPlayers = [2, 3, 4];
+const campDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 ---
 
 <Base
   title="Sign up"
-  description="Sign up for a BAPN programme — junior tiers, adult squads, holiday camps and membership. We confirm your place by email."
+  description="Sign up for a BAPN programme — junior groups, adult squads, private coaching, holiday camps and membership. Our coaches confirm your place by email."
 >
   <PageHero
     eyebrow="Sign up"
-    title="Tell us who's playing, and we'll do the rest."
-    lead="We'll reply by email with availability and how to pay. Fees are due before the first session."
+    title="Tell us who's playing and we'll do the rest"
+    lead="Three short steps. Nothing is charged now — our coaches reply by email with your group and how to pay."
     photo={heroPhoto}
-    photoAlt="Juniors on court at a BAPN session"
+    photoAlt="A BAPN coach helping a young junior with their racket grip"
   />
 
-  <section class="bg-shuttle-50 py-16 md:py-24">
+  <section class="bg-shuttle-50 py-10 md:py-20">
     <div class="container-x grid gap-10 lg:grid-cols-12">
       <div class="lg:col-span-7">
         <form
           name="sign-up"
           method="POST"
-          action="/thanks"
+          action="/sign-up/received"
           data-netlify="true"
           netlify-honeypot="company"
-          class="rounded-2xl border border-ink-100 bg-white p-6 md:p-8"
+          class="scroll-mt-24 rounded-2xl border border-ink-100 bg-white p-5 md:scroll-mt-28 md:p-8"
           id="signup-form"
         >
           <input type="hidden" name="form-name" value="sign-up" />
@@ -34,108 +60,278 @@ import heroPhoto from '../assets/photos/p12.jpg';
             <label>Don't fill this in: <input name="company" /></label>
           </p>
 
-          <h2 class="text-xl font-black tracking-tight text-ink-900">The player</h2>
-          <div class="mt-5 grid gap-4 sm:grid-cols-2">
-            <label class="block">
-              <span class="text-sm font-semibold text-ink-900">Player's name</span>
-              <input required name="player" class="field" />
-            </label>
-            <label class="block">
-              <span class="text-sm font-semibold text-ink-900">Player's age</span>
-              <input required name="age" type="number" min="4" max="99" inputmode="numeric" class="field" />
-            </label>
-            <label class="block sm:col-span-2">
-              <span class="text-sm font-semibold text-ink-900">Programme</span>
-              <select required name="programme" id="programme" class="field">
-                <option value="" disabled selected>Choose a programme…</option>
-                {programs.map((p) => <option value={p.name} data-key={p.slug}>{p.name} — {p.days.join(' & ')} {p.time}</option>)}
-                <option value="Private coaching" data-key="private">Private coaching</option>
-                <option value="Not sure — help me choose" data-key="unsure">Not sure — help me choose</option>
-              </select>
-            </label>
-            <label class="block sm:col-span-2">
-              <span class="text-sm font-semibold text-ink-900">Playing experience</span>
-              <select name="experience" class="field">
-                <option value="New to badminton">New to badminton</option>
-                <option value="Plays socially">Plays socially</option>
-                <option value="Plays for school or club">Plays for school or club</option>
-                <option value="Competes at representative level">Competes at representative level</option>
-              </select>
-            </label>
-          </div>
-
-          <h2 class="mt-8 text-xl font-black tracking-tight text-ink-900">Contact details</h2>
-          <p class="mt-1 text-sm text-ink-500">For players under 18, a parent or guardian's details please.</p>
-          <div class="mt-5 grid gap-4 sm:grid-cols-2">
-            <label class="block">
-              <span class="text-sm font-semibold text-ink-900">Your name</span>
-              <input required name="contact" autocomplete="name" class="field" />
-            </label>
-            <label class="block">
-              <span class="text-sm font-semibold text-ink-900">Relationship to player</span>
-              <select name="relationship" class="field">
-                <option value="Parent or guardian">Parent or guardian</option>
-                <option value="I'm the player">I'm the player</option>
-              </select>
-            </label>
-            <label class="block">
-              <span class="text-sm font-semibold text-ink-900">Email</span>
-              <input required type="email" name="email" autocomplete="email" class="field" />
-            </label>
-            <label class="block">
-              <span class="text-sm font-semibold text-ink-900">Mobile</span>
-              <input required type="tel" name="phone" autocomplete="tel" class="field" />
-            </label>
-          </div>
-
-          <h2 class="mt-8 text-xl font-black tracking-tight text-ink-900">Membership</h2>
-          <div class="mt-4 space-y-2">
+          <!-- Progress -->
+          <ol class="su-progress" aria-label="Progress">
             {
-              ['None for now — term by term', ...memberships.plans.map((p) => p.name)].map((label, i) => (
-                <label class="flex items-start gap-3 rounded-xl border border-ink-100 p-3 text-sm">
-                  <input type="radio" name="membership" value={label} checked={i === 0} class="mt-1 h-4 w-4" />
-                  <span class="text-ink-900">{label}</span>
-                </label>
+              ['Programme', 'Player', 'Review'].map((label, i) => (
+                <li data-progress={i}>
+                  <span class="su-dot">{i + 1}</span>
+                  <span class="su-label">{label}</span>
+                </li>
               ))
             }
-          </div>
+          </ol>
 
-          <label class="mt-6 block">
-            <span class="text-sm font-semibold text-ink-900"
-              >Anything we should know? <span class="font-normal text-ink-400">(optional)</span></span
-            >
-            <textarea
-              name="notes"
-              rows="3"
-              class="field"
-              placeholder="Referred by a friend? Which camp days? Medical notes you'd like us to be aware of?"></textarea>
-          </label>
+          <!-- Step 1 -->
+          <fieldset data-step="0" class="su-step">
+            <legend class="su-legend">
+              <span class="su-kicker">Step 1 of 3</span>
+              Choose a programme
+            </legend>
 
-          <label class="mt-6 flex items-start gap-3">
-            <input required type="checkbox" name="agree" value="Yes — agreed to the Player Agreement and cancellations policy" class="mt-1 h-4 w-4" />
-            <span class="text-sm text-ink-600">
-              I've read the <a href="/policies/terms" class="font-semibold text-navy underline">BAPN Player Agreement</a>
-              and the <a href="/policies/cancellations" class="font-semibold text-navy underline">refunds and cancellations policy</a>.
-              For players under 18, I confirm I'm their parent or guardian.
-            </span>
-          </label>
+            <div class="mt-5 grid gap-2 sm:grid-cols-2">
+              {
+                types.map((t) => (
+                  <label class="su-choice">
+                    <input required type="radio" name="programme" value={t.value} data-key={t.key} />
+                    <span>
+                      <span class="block font-bold text-ink-900">{t.value}</span>
+                      <span class="block text-xs text-ink-500">{t.hint}</span>
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
 
-          <button type="submit" class="btn-primary mt-6">Send sign-up</button>
-          <p class="mt-3 text-xs text-ink-400">
-            Nothing is charged now. We'll confirm your place and send payment details by email.
-          </p>
+            <label class="mt-5 block" data-if="junior">
+              <span class="su-field-label">Junior group</span>
+              <select required name="junior_group" class="field">
+                <option value="" disabled selected>Choose a group…</option>
+                {juniors.map((p) => <option value={groupLabel(p)} data-key={p.slug} data-entry={p.entry}>{groupLabel(p)}</option>)}
+                <option value={unsure} data-key="unsure">{unsure}</option>
+              </select>
+            </label>
+
+            <label class="mt-5 block" data-if="adult">
+              <span class="su-field-label">Adult group</span>
+              <select required name="adult_group" class="field">
+                <option value="" disabled selected>Choose a group…</option>
+                {adults.map((p) => <option value={groupLabel(p)} data-key={p.slug} data-entry={p.entry}>{groupLabel(p)}</option>)}
+                <option value={unsure} data-key="unsure">{unsure}</option>
+              </select>
+            </label>
+
+            <label class="mt-5 block" data-if="private">
+              <span class="su-field-label">Who is the coaching for?</span>
+              <select required name="private_for" class="field">
+                <option value="A junior player">A junior player</option>
+                <option value="An adult player">An adult player</option>
+              </select>
+            </label>
+
+            <div class="mt-5" data-if="camp">
+              <label class="block">
+                <span class="su-field-label">Camp option</span>
+                <select required name="camp_option" class="field">
+                  <option value="Holiday Camp – Full Week (Mon–Fri)">Holiday Camp – Full Week (Mon–Fri)</option>
+                  <option value="Holiday Camp – Individual Days" data-key="days">Holiday Camp – Individual Days</option>
+                </select>
+              </label>
+              <div class="mt-4" data-if="camp-days">
+                <span class="su-field-label">Which days? <span class="font-normal text-ink-400">(minimum three)</span></span>
+                <div class="mt-2 flex flex-wrap gap-2">
+                  {
+                    campDays.map((d) => (
+                      <label class="su-chip">
+                        <input type="checkbox" name="camp_days[]" value={d} />
+                        <span>{d}</span>
+                      </label>
+                    ))
+                  }
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 rounded-xl border border-volt-500/30 bg-volt-500/5 p-4" data-if="trial">
+              <label class="flex items-start gap-3">
+                <input type="checkbox" name="free_trial" value="Yes – a free trial session first" class="mt-1 h-5 w-5" />
+                <span>
+                  <span class="block font-bold text-ink-900">I'd like a free trial session first</span>
+                  <span class="block text-sm text-ink-600">{trialNote}.</span>
+                </span>
+              </label>
+              <p class="mt-2 hidden text-sm font-semibold text-volt-600" data-trial-note>
+                This group is by selection, so there's no free trial. A coach will arrange an assessment instead.
+              </p>
+            </div>
+
+            <h3 class="mt-8 text-base font-black tracking-tight text-ink-900">Membership</h3>
+            <div class="mt-3 space-y-2">
+              {
+                ['None for now — term by term', ...memberships.plans.map((p) => p.name)].map((label, i) => (
+                  <label class="su-choice">
+                    <input type="radio" name="membership" value={label} checked={i === 0} />
+                    <span class="font-semibold text-ink-900">{label}</span>
+                  </label>
+                ))
+              }
+            </div>
+            <p class="mt-2 text-xs text-ink-500">
+              Optional. <a href="/membership" class="font-semibold text-navy underline">What membership includes</a>
+            </p>
+
+            <div class="su-actions">
+              <button type="button" class="btn-primary su-next" data-next>Next: player details</button>
+            </div>
+          </fieldset>
+
+          <!-- Step 2 -->
+          <fieldset data-step="1" class="su-step">
+            <legend class="su-legend">
+              <span class="su-kicker">Step 2 of 3</span>
+              About the player
+            </legend>
+
+            <div class="mt-5 grid gap-4 sm:grid-cols-2">
+              <label class="block sm:col-span-2">
+                <span class="su-field-label">Player's full name</span>
+                <input required name="player" autocomplete="off" class="field" />
+              </label>
+              <label class="block" data-if="junior-mode">
+                <span class="su-field-label">Player's date of birth</span>
+                <input required type="date" name="date_of_birth" class="field" />
+              </label>
+              <label class="block">
+                <span class="su-field-label">Playing experience</span>
+                <select name="experience" class="field">
+                  {experience.map((e) => <option value={e}>{e}</option>)}
+                </select>
+              </label>
+            </div>
+
+            <h3 class="mt-8 text-base font-black tracking-tight text-ink-900" data-contact-title>Contact details</h3>
+            <div class="mt-4 grid gap-4 sm:grid-cols-2">
+              <label class="block sm:col-span-2" data-if="junior-mode">
+                <span class="su-field-label">Parent or guardian's full name</span>
+                <input required name="guardian" autocomplete="name" class="field" />
+              </label>
+              <label class="block">
+                <span class="su-field-label">Email</span>
+                <input required type="email" name="email" autocomplete="email" inputmode="email" class="field" />
+              </label>
+              <label class="block">
+                <span class="su-field-label">Mobile</span>
+                <input required type="tel" name="phone" autocomplete="tel" inputmode="tel" class="field" />
+              </label>
+            </div>
+
+            <!-- More players, for a Family Membership -->
+            <div class="mt-8" data-if="family">
+              <h3 class="text-base font-black tracking-tight text-ink-900">More players in the family</h3>
+              <p class="mt-1 text-sm text-ink-500">Family Membership covers two players, and more for $50 a year each.</p>
+              {
+                extraPlayers.map((n) => (
+                  <div class="mt-4 rounded-xl border border-ink-100 bg-shuttle-50 p-4" data-player={n} hidden>
+                    <div class="flex items-center justify-between">
+                      <p class="text-sm font-bold text-ink-900">Player {n}</p>
+                      <button type="button" class="text-sm font-semibold text-volt-600 underline" data-remove-player={n}>Remove</button>
+                    </div>
+                    <div class="mt-3 grid gap-4 sm:grid-cols-2">
+                      <label class="block sm:col-span-2">
+                        <span class="su-field-label">Full name</span>
+                        <input required name={`player_${n}_name`} autocomplete="off" class="field" />
+                      </label>
+                      <label class="block">
+                        <span class="su-field-label">Date of birth <span class="font-normal text-ink-400">(juniors)</span></span>
+                        <input type="date" name={`player_${n}_date_of_birth`} class="field" />
+                      </label>
+                      <label class="block">
+                        <span class="su-field-label">Group</span>
+                        <select name={`player_${n}_group`} class="field">
+                          {allGroups.map((g) => <option value={g}>{g}</option>)}
+                          <option value={unsure} selected>{unsure}</option>
+                        </select>
+                      </label>
+                      <label class="block sm:col-span-2">
+                        <span class="su-field-label">Playing experience</span>
+                        <select name={`player_${n}_experience`} class="field">
+                          {experience.map((e) => <option value={e}>{e}</option>)}
+                        </select>
+                      </label>
+                    </div>
+                  </div>
+                ))
+              }
+              <button type="button" class="btn-ghost mt-4 w-full sm:w-auto" data-add-player>+ Add another player</button>
+            </div>
+
+            <div class="mt-8 grid gap-4">
+              <label class="block">
+                <span class="su-field-label">Referred by a BAPN player? <span class="font-normal text-ink-400">(optional)</span></span>
+                <input name="referred_by" class="field" placeholder="Their name" />
+              </label>
+              <label class="block">
+                <span class="su-field-label">Anything we should know? <span class="font-normal text-ink-400">(optional)</span></span>
+                <textarea name="notes" rows="3" class="field" placeholder="Days that don't suit, questions for the coaches…"></textarea>
+              </label>
+            </div>
+
+            <div class="su-actions">
+              <button type="button" class="btn-ghost" data-back>Back</button>
+              <button type="button" class="btn-primary su-next" data-next>Next: review</button>
+            </div>
+          </fieldset>
+
+          <!-- Step 3 -->
+          <fieldset data-step="2" class="su-step">
+            <legend class="su-legend">
+              <span class="su-kicker">Step 3 of 3</span>
+              Review and submit
+            </legend>
+
+            <dl class="su-summary mt-5" data-summary></dl>
+
+            <div class="mt-6 rounded-xl border border-ink-100 bg-shuttle-50 p-4">
+              <p class="text-sm font-bold text-ink-900">BAPN Player Agreement</p>
+              <p class="mt-1 text-sm text-ink-600" data-agree-hint>
+                Open the agreement and read to the end. The tick box unlocks when you reach the bottom.
+              </p>
+              <button type="button" class="btn-dark mt-3 w-full sm:w-auto" data-agree-open>Read the Player Agreement</button>
+              <label class="mt-4 flex items-start gap-3">
+                <input required type="checkbox" name="agree" value="Yes – read and agreed to the Player Agreement" class="mt-1 h-5 w-5" data-agree-box />
+                <span class="text-sm text-ink-700">
+                  I've read and agree to the
+                  <a href="/policies/terms" target="_blank" class="font-semibold text-navy underline">BAPN Player Agreement</a>,
+                  including refunds and cancellations. For a junior player, I confirm I'm their parent or guardian.
+                </span>
+              </label>
+              <label class="mt-3 flex items-start gap-3">
+                <input type="checkbox" name="photo_consent" value="Yes – photos and video may be used publicly" class="mt-1 h-5 w-5" />
+                <span class="text-sm text-ink-700">
+                  BAPN may use photos or video of the player on its website and social media.
+                  <span class="text-ink-400">(optional — you can change this any time)</span>
+                </span>
+              </label>
+            </div>
+
+            <p class="mt-6 rounded-xl border border-navy/20 bg-shuttle-100 p-4 text-sm leading-relaxed text-ink-800">
+              <strong>Submitting a registration form does not guarantee a place in the programme.</strong>
+              Our coaching team will review your application and contact you to confirm availability and
+              the most suitable training group.
+            </p>
+
+            <p class="mt-4 hidden text-sm font-semibold text-volt-600" role="alert" data-agree-error>
+              Please open the Player Agreement, read to the end and tick the box before submitting.
+            </p>
+
+            <div class="su-actions">
+              <button type="button" class="btn-ghost" data-back>Back</button>
+              <button type="submit" class="btn-primary su-next">Submit</button>
+            </div>
+            <p class="mt-3 text-xs text-ink-400">Nothing is charged now.</p>
+          </fieldset>
         </form>
       </div>
 
       <aside class="lg:col-span-5">
-        <div class="rounded-2xl border border-ink-100 bg-white p-6 md:p-8">
+        <div class="rounded-2xl border border-ink-100 bg-white p-6 md:p-8 lg:sticky lg:top-28">
           <h2 class="eyebrow text-ink-400">What happens next</h2>
           <ol class="mt-4 space-y-4 text-sm text-ink-600">
             {
               [
-                ['We check availability', 'Tiers are capped at 24, camps at 35.'],
-                ['You get an email', 'Programme, term dates, how to pay.'],
-                ['Sign the player agreement', 'Once a year. Terms, cancellations, privacy.'],
+                ['Our coaches review it', 'They check availability and the best group for the player.'],
+                ['You get an email', 'Usually within two working days: your group, term dates and how to pay.'],
+                ['Pay before the first session', 'Your place is confirmed once the term fee is paid.'],
                 ['Turn up and play', 'Court shoes, water bottle, racket if you have one.'],
               ].map(([t, b], i) => (
                 <li class="flex gap-3">
@@ -155,18 +351,464 @@ import heroPhoto from '../assets/photos/p12.jpg';
       </aside>
     </div>
   </section>
+
+  <!-- The agreement, read inside the form -->
+  <dialog class="su-agreement" data-agree-panel aria-label="BAPN Player Agreement">
+    <div class="su-agreement-head">
+      <p class="text-sm font-black text-ink-900">BAPN Player Agreement</p>
+      <button type="button" class="text-sm font-semibold text-navy underline" data-agree-close>Close</button>
+    </div>
+    <div class="su-agreement-body" data-agree-scroll tabindex="0">
+      <p class="text-sm font-semibold text-ink-900">{policyMeta.title}</p>
+      <p class="mt-1 text-sm text-ink-600">{policyMeta.effective}. {policyMeta.applies}</p>
+      {
+        sections.map((s) => (
+          <section class="mt-6">
+            <h3 class="text-base font-black text-ink-900">
+              {s.n}. {s.title}
+            </h3>
+            <ul class="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink-700">
+              {s.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </section>
+        ))
+      }
+      <p class="mt-8 text-sm font-bold text-ink-900" data-agree-end>End of the agreement.</p>
+    </div>
+    <div class="su-agreement-foot">
+      <p class="text-xs text-ink-500" data-agree-status>Scroll to the end to continue.</p>
+      <button type="button" class="btn-primary" data-agree-done disabled>I've read it</button>
+    </div>
+  </dialog>
 </Base>
 
+<style is:global>
+  .su-step {
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .su-step + .su-step {
+    margin-top: 2.5rem;
+  }
+  .su-legend {
+    display: block;
+    padding: 0;
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--color-ink-900);
+  }
+  .su-kicker {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-volt-500);
+  }
+  .su-field-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink-900);
+  }
+  .su-choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-ink-200);
+    padding: 0.85rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .su-choice input {
+    margin-top: 0.15rem;
+    height: 1.15rem;
+    width: 1.15rem;
+    flex-shrink: 0;
+    accent-color: var(--color-navy);
+  }
+  .su-choice:has(input:checked) {
+    border-color: var(--color-navy);
+    background: var(--color-shuttle-100);
+    box-shadow: inset 0 0 0 1px var(--color-navy);
+  }
+  .su-chip {
+    cursor: pointer;
+  }
+  .su-chip input {
+    position: absolute;
+    opacity: 0;
+  }
+  .su-chip span {
+    display: inline-block;
+    border-radius: 999px;
+    border: 1px solid var(--color-ink-200);
+    padding: 0.55rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  .su-chip input:checked + span {
+    border-color: var(--color-navy);
+    background: var(--color-navy);
+    color: #fff;
+  }
+  .su-chip input:focus-visible + span {
+    outline: 3px solid var(--color-volt-400);
+    outline-offset: 2px;
+  }
+  .su-actions {
+    margin-top: 2rem;
+    display: none;
+    gap: 0.75rem;
+  }
+  .su-next {
+    flex: 1;
+    text-align: center;
+  }
+  .su-progress {
+    display: none;
+  }
+  .su-summary {
+    display: grid;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+  }
+  .su-summary div {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    gap: 0.75rem;
+    border-bottom: 1px solid var(--color-ink-100);
+    padding-bottom: 0.6rem;
+  }
+  .su-summary dt {
+    color: var(--color-ink-500);
+  }
+  .su-summary dd {
+    font-weight: 600;
+    color: var(--color-ink-900);
+    overflow-wrap: anywhere;
+  }
+
+  /* With JavaScript: one step at a time, with a progress row. */
+  .is-stepped .su-step + .su-step {
+    margin-top: 0;
+  }
+  .is-stepped .su-actions {
+    display: flex;
+  }
+  .is-stepped .su-progress {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-bottom: 1.75rem;
+  }
+  .su-progress li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-top: 3px solid var(--color-ink-100);
+    padding-top: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-ink-400);
+  }
+  .su-dot {
+    display: grid;
+    height: 1.5rem;
+    width: 1.5rem;
+    flex-shrink: 0;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--color-ink-100);
+    font-size: 0.75rem;
+    font-weight: 900;
+  }
+  .su-progress li.is-on {
+    border-color: var(--color-navy);
+    color: var(--color-ink-900);
+  }
+  .su-progress li.is-on .su-dot {
+    background: var(--color-navy);
+    color: #fff;
+  }
+
+  /* Agreement panel: full screen on a phone. */
+  .su-agreement {
+    margin: auto;
+    height: min(92svh, 46rem);
+    width: min(96vw, 44rem);
+    max-height: none;
+    max-width: none;
+    border: 0;
+    border-radius: 1rem;
+    padding: 0;
+    background: #fff;
+    color: var(--color-ink-900);
+  }
+  .su-agreement[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .su-agreement::backdrop {
+    background: rgba(10, 12, 38, 0.7);
+  }
+  .su-agreement-head,
+  .su-agreement-foot {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1.25rem;
+  }
+  .su-agreement-head {
+    border-bottom: 1px solid var(--color-ink-100);
+  }
+  .su-agreement-foot {
+    border-top: 1px solid var(--color-ink-100);
+  }
+  .su-agreement-body {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.25rem;
+  }
+  .su-agreement [disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+</style>
+
 <script>
-  // Pre-select the programme when linked as /sign-up?programme=junior-tier-2
-  const q = new URLSearchParams(location.search);
-  const programme = q.get('programme');
-  const select = document.getElementById('programme') as HTMLSelectElement | null;
-  const match = programme && select ? [...select.options].find((o) => o.dataset.key === programme) : null;
-  if (match && select) select.value = match.value;
-  const membership = q.get('membership');
-  if (membership) {
-    const radio = document.querySelector<HTMLInputElement>(`input[name="membership"][value="${CSS.escape(membership)}"]`);
-    if (radio) radio.checked = true;
+  const form = document.getElementById('signup-form') as HTMLFormElement | null;
+  if (form) {
+    const $ = <T extends HTMLElement>(sel: string, root: ParentNode = form) => root.querySelector<T>(sel);
+    const $$ = <T extends HTMLElement>(sel: string, root: ParentNode = form) => [...root.querySelectorAll<T>(sel)];
+    type Field = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
+    const steps = $$<HTMLFieldSetElement>('[data-step]');
+    const progress = $$('[data-progress]');
+    const radio = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
+    const select = (name: string) => form.elements.namedItem(name) as HTMLSelectElement;
+
+    // ---- What's being signed up for
+    const typeKey = () => radio('programme')?.dataset.key ?? '';
+    const juniorMode = () => {
+      const k = typeKey();
+      if (k === 'junior' || k === 'camp') return true;
+      return k === 'private' && select('private_for').value.startsWith('A junior');
+    };
+    const groupSelect = () => (typeKey() === 'junior' ? select('junior_group') : typeKey() === 'adult' ? select('adult_group') : null);
+    const bySelection = () => groupSelect()?.selectedOptions[0]?.dataset.entry === 'selection';
+
+    const rules: Record<string, () => boolean> = {
+      junior: () => typeKey() === 'junior',
+      adult: () => typeKey() === 'adult',
+      private: () => typeKey() === 'private',
+      camp: () => typeKey() === 'camp',
+      'camp-days': () => typeKey() === 'camp' && select('camp_option').selectedOptions[0]?.dataset.key === 'days',
+      trial: () => typeKey() === 'junior' || typeKey() === 'adult',
+      'junior-mode': juniorMode,
+      family: () => radio('membership')?.value === 'Family Membership',
+    };
+
+    const trialBox = $<HTMLInputElement>('input[name="free_trial"]')!;
+    const trialNote = $('[data-trial-note]')!;
+    const contactTitle = $('[data-contact-title]')!;
+
+    // Show the questions that apply, and switch off the ones that don't so
+    // they are neither required nor sent.
+    const sync = () => {
+      for (const block of $$('[data-if]')) block.hidden = !rules[block.dataset.if!]();
+      for (const block of $$('[data-player]')) if (!rules.family()) block.hidden = true;
+      for (const f of $$<Field>('input, select, textarea')) {
+        if (f.type === 'hidden' || f.name === 'company' || f === agreeBox) continue;
+        f.disabled = !!f.closest('[data-if][hidden], [data-player][hidden]');
+      }
+      const noTrial = bySelection();
+      trialBox.disabled = trialBox.disabled || noTrial;
+      if (noTrial) trialBox.checked = false;
+      trialNote.classList.toggle('hidden', !noTrial);
+      contactTitle.textContent = juniorMode() ? "Parent or guardian's details" : 'Contact details';
+    };
+
+    // ---- Steps
+    let current = 0;
+    const show = (i: number, scroll = true) => {
+      current = i;
+      steps.forEach((s, n) => (s.hidden = n !== i));
+      progress.forEach((p, n) => p.classList.toggle('is-on', n <= i));
+      if (i === 2) summarise();
+      if (scroll) form.scrollIntoView({ block: 'start' });
+    };
+    const stepValid = (i: number) => {
+      for (const f of $$<Field>('input, select, textarea', steps[i])) {
+        if (!f.disabled && !f.checkValidity()) {
+          f.reportValidity();
+          return false;
+        }
+      }
+      if (i === 0 && rules['camp-days']()) {
+        const days = $$<HTMLInputElement>('input[name="camp_days[]"]:checked');
+        if (days.length < 3) {
+          const first = $<HTMLInputElement>('input[name="camp_days[]"]')!;
+          first.setCustomValidity('Please choose at least three days.');
+          first.reportValidity();
+          first.setCustomValidity('');
+          return false;
+        }
+      }
+      return true;
+    };
+    $$('[data-next]').forEach((b) => b.addEventListener('click', () => stepValid(current) && show(current + 1)));
+    $$('[data-back]').forEach((b) => b.addEventListener('click', () => show(current - 1)));
+
+    // ---- More players (Family Membership)
+    const players = $$('[data-player]');
+    const addBtn = $('[data-add-player]')!;
+    const refreshAdd = () => (addBtn.hidden = players.every((p) => !p.hidden));
+    addBtn.addEventListener('click', () => {
+      const next = players.find((p) => p.hidden);
+      if (next) next.hidden = false;
+      sync();
+      refreshAdd();
+      next?.querySelector<HTMLInputElement>('input')?.focus();
+    });
+    $$('[data-remove-player]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const block = b.closest<HTMLElement>('[data-player]')!;
+        block.hidden = true;
+        block.querySelectorAll<HTMLInputElement>('input').forEach((f) => (f.value = ''));
+        sync();
+        refreshAdd();
+      }),
+    );
+
+    // ---- Review
+    const summary = $('[data-summary]')!;
+    const val = (name: string) => {
+      const f = form.elements.namedItem(name);
+      if (f instanceof RadioNodeList) return f.value;
+      const el = f as Field | null;
+      return el && !el.disabled ? el.value.trim() : '';
+    };
+    const niceDate = (iso: string) => {
+      const [y, m, d] = iso.split('-').map(Number);
+      return y ? new Date(y, m - 1, d).toLocaleDateString('en-NZ', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    };
+    const summarise = () => {
+      const days = $$<HTMLInputElement>('input[name="camp_days[]"]:checked').filter((d) => !d.disabled).map((d) => d.value);
+      const rows: [string, string][] = [
+        ['Programme', radio('programme')?.value ?? ''],
+        ['Group', groupSelect()?.value ?? ''],
+        ['Coaching for', val('private_for')],
+        ['Camp', val('camp_option') + (days.length ? ` (${days.join(', ')})` : '')],
+        ['Free trial', trialBox.checked && !trialBox.disabled ? 'Yes, a free trial session first' : ''],
+        ['Membership', radio('membership')?.value ?? ''],
+        ['Player', val('player')],
+        ['Date of birth', niceDate(val('date_of_birth'))],
+        ['Experience', val('experience')],
+        ['Parent or guardian', val('guardian')],
+        ['Email', val('email')],
+        ['Mobile', val('phone')],
+      ];
+      for (const p of players.filter((p) => !p.hidden)) {
+        const n = p.dataset.player;
+        rows.push([`Player ${n}`, [val(`player_${n}_name`), val(`player_${n}_group`)].filter(Boolean).join(' · ')]);
+      }
+      rows.push(['Referred by', val('referred_by')], ['Notes', val('notes')]);
+      summary.replaceChildren(
+        ...rows
+          .filter(([, v]) => v)
+          .map(([k, v]) => {
+            const row = document.createElement('div');
+            const dt = document.createElement('dt');
+            const dd = document.createElement('dd');
+            dt.textContent = k;
+            dd.textContent = v;
+            row.append(dt, dd);
+            return row;
+          }),
+      );
+    };
+
+    // ---- Player Agreement: the tick box unlocks once it's been read to the end
+    const panel = document.querySelector<HTMLDialogElement>('[data-agree-panel]')!;
+    const scroller = panel.querySelector<HTMLElement>('[data-agree-scroll]')!;
+    const done = panel.querySelector<HTMLButtonElement>('[data-agree-done]')!;
+    const status = panel.querySelector<HTMLElement>('[data-agree-status]')!;
+    const agreeBox = $<HTMLInputElement>('[data-agree-box]')!;
+    const agreeHint = $('[data-agree-hint]')!;
+    const agreeError = $('[data-agree-error]')!;
+    let read = false;
+    agreeBox.disabled = true;
+
+    const markRead = () => {
+      if (read) return;
+      read = true;
+      done.disabled = false;
+      status.textContent = 'You’ve reached the end.';
+      agreeBox.disabled = false;
+      agreeHint.textContent = '✓ Read. Tick the box below to agree.';
+      agreeError.classList.add('hidden');
+    };
+    scroller.addEventListener('scroll', () => {
+      if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 24) markRead();
+    });
+    $('[data-agree-open]')!.addEventListener('click', () => {
+      panel.showModal();
+      scroller.scrollTop = 0;
+      scroller.focus();
+    });
+    panel.querySelector('[data-agree-close]')!.addEventListener('click', () => panel.close());
+    done.addEventListener('click', () => {
+      panel.close();
+      agreeBox.checked = true;
+    });
+
+    form.addEventListener('submit', (e) => {
+      if (!read || !agreeBox.checked) {
+        e.preventDefault();
+        agreeError.classList.remove('hidden');
+        agreeError.scrollIntoView({ block: 'center' });
+      }
+    });
+
+    // ---- Start
+    form.classList.add('is-stepped');
+    const dob = select('date_of_birth') as unknown as HTMLInputElement;
+    dob.max = new Date().toISOString().slice(0, 10);
+
+    // Arriving from a programme's button: /sign-up?programme=junior-tier-4&trial=1
+    const q = new URLSearchParams(location.search);
+    const slug = q.get('programme');
+    const pick = (key: string) => {
+      const r = form.querySelector<HTMLInputElement>(`input[name="programme"][data-key="${key}"]`);
+      if (r) r.checked = true;
+    };
+    if (slug) {
+      const group = form.querySelector<HTMLOptionElement>(`option[data-key="${CSS.escape(slug)}"]`);
+      if (group?.parentElement instanceof HTMLSelectElement && /_group$/.test(group.parentElement.name)) {
+        pick(group.parentElement.name === 'junior_group' ? 'junior' : 'adult');
+        group.parentElement.value = group.value;
+      } else if (slug === 'holiday-camp') pick('camp');
+      else if (slug === 'social-club') pick('social');
+      else if (slug === 'private') pick('private');
+    }
+    const membership = q.get('membership');
+    if (membership) {
+      const r = form.querySelector<HTMLInputElement>(`input[name="membership"][value="${CSS.escape(membership)}"]`);
+      if (r) r.checked = true;
+    }
+    if (q.get('trial')) trialBox.checked = true;
+
+    form.addEventListener('change', sync);
+    sync();
+    if (q.get('trial') && !bySelection()) trialBox.checked = true;
+    refreshAdd();
+    show(0, false);
   }
 </script>

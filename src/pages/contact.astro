@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Socials from '../components/Socials.astro';
 import { site } from '../data/site';
 
 const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.venue.mapQuery)}&output=embed`;
@@ -12,7 +13,7 @@ const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.venue.ma
 >
   <PageHero
     eyebrow="Contact"
-    title="Get in touch."
+    title="Get in touch"
     lead="Not sure which programme? Want to watch a session? Send us a message."
   />
 
@@ -98,19 +99,8 @@ const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.venue.ma
             }
           </div>
 
-          <div class="mt-6 flex gap-2">
-            {
-              site.socials.map((s) => (
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="rounded-lg border border-ink-200 px-4 py-2 text-sm font-semibold text-ink-900 transition hover:border-navy"
-                >
-                  {s.label}
-                </a>
-              ))
-            }
+          <div class="mt-6">
+            <Socials linkClass="rounded-lg border border-ink-200 px-4 py-2 text-sm font-semibold text-ink-900 transition hover:border-navy" />
           </div>
 
           <div class="mt-6 overflow-hidden rounded-xl border border-ink-100">

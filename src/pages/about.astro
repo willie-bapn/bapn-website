@@ -2,9 +2,8 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import CoachCard from '../components/CoachCard.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { coaches } from '../data/site';
+import { testimonials } from '../data/site';
 import heroPhoto from '../assets/photos/p17.jpg';
 import squadPhoto from '../assets/photos/p15.jpg';
 import workshopPhoto from '../assets/photos/p10.jpg';
@@ -32,17 +31,15 @@ const philosophy = [
   },
 ];
 
-const headCoaches = coaches.filter((c) => c.role.startsWith('Head Coach'));
-const assistants = coaches.filter((c) => !c.role.startsWith('Head Coach'));
 ---
 
 <Base
-  title="About"
+  title="About BAPN"
   description="Why BAPN started, how we coach, and the coaches behind Badminton Academy Performance & Nutrition, Christchurch."
 >
   <PageHero
     eyebrow="About BAPN"
-    title="Built by coaches who wanted a better pathway."
+    title="Built by coaches who wanted a better pathway"
     lead="Three Badminton Canterbury coaches started BAPN because Christchurch players needed experienced coaching and a clear way to improve."
     photo={heroPhoto}
     photoAlt="A BAPN coach demonstrating technique on court"
@@ -54,7 +51,7 @@ const assistants = coaches.filter((c) => !c.role.startsWith('Head Coach'));
       <div class="lg:col-span-6">
         <p class="eyebrow text-navy">Why we started</p>
         <h2 class="mt-3 text-h2 font-black tracking-tight text-ink-900">
-          The programme every player deserves.
+          The programme every player deserves
         </h2>
         <div class="mt-5 space-y-4 text-ink-600">
           <p>
@@ -126,7 +123,7 @@ const assistants = coaches.filter((c) => !c.role.startsWith('Head Coach'));
       <div class="order-1 lg:order-2 lg:col-span-6">
         <p class="eyebrow text-volt-300">The "N" in BAPN</p>
         <h2 class="mt-3 text-h2 font-black tracking-tight text-white">
-          Looking after the body is part of the game.
+          Looking after the body is part of the game
         </h2>
         <p class="mt-4 text-ink-200">
           How players fuel, recover and handle soreness matters as much as time on court. So
@@ -147,34 +144,45 @@ const assistants = coaches.filter((c) => !c.role.startsWith('Head Coach'));
   </section>
 
   <!-- Coaches -->
-  <section id="coaches" class="scroll-mt-24 bg-shuttle-50 py-16 md:py-24">
-    <div class="container-x">
+  <section id="coaches" class="scroll-mt-24 bg-shuttle-50 py-16 md:py-20">
+    <div class="container-x flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
       <div class="max-w-2xl">
         <p class="eyebrow text-navy">The team</p>
-        <h2 class="mt-3 text-h2 font-black tracking-tight text-ink-900">Head coaches</h2>
+        <h2 class="mt-3 text-h2 font-black tracking-tight text-ink-900">Meet the coaches</h2>
         <p class="mt-4 text-ink-600">
-          BWF-certified, with head-coach roles at Badminton Canterbury and playing careers at
-          national level.
+          Four head coaches and five assistant coaches, with national playing careers and BWF
+          certification.
         </p>
       </div>
-      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        {headCoaches.map((coach) => <CoachCard coach={coach} />)}
-      </div>
+      <a href="/coaches" class="btn-dark">Meet the coaches</a>
+    </div>
+  </section>
 
-      <div class="mt-16 max-w-2xl">
-        <h2 class="text-h2 font-black tracking-tight text-ink-900">Assistant coaches</h2>
-        <p class="mt-4 text-ink-600">
-          Assessed and approved by BAPN. Most hold BWF Shuttle Time certification.
-        </p>
+  <!-- Testimonials -->
+  <section id="families" class="scroll-mt-24 border-t border-ink-100 bg-white py-16 md:py-24">
+    <div class="container-x">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-navy">From our families</p>
+        <h2 class="mt-3 text-h2 font-black tracking-tight text-ink-900">What parents say</h2>
       </div>
-      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-        {assistants.map((coach) => <CoachCard coach={coach} compact />)}
+      <div class="mt-10 grid gap-6 lg:grid-cols-3">
+        {
+          testimonials.map((t) => (
+            <figure class="flex h-full flex-col rounded-2xl border border-ink-100 bg-shuttle-50 p-6 md:p-7">
+              <span class="text-5xl font-black leading-none text-volt-500" aria-hidden="true">“</span>
+              <blockquote class="flex-1 space-y-3 text-[0.95rem] leading-relaxed text-ink-700">
+                {t.full.map((para) => <p>{para}</p>)}
+              </blockquote>
+              <figcaption class="mt-5 border-t border-ink-100 pt-4 text-sm font-bold text-navy">{t.by}</figcaption>
+            </figure>
+          ))
+        }
       </div>
     </div>
   </section>
 
   <CtaBand
-    title="Come and watch a session"
-    body="The best way to judge an academy is to see one train."
+    title="Come and try a session"
+    body="New players can try one session free in our open groups."
   />
 </Base>

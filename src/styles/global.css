@@ -19,6 +19,8 @@
   --color-ink-100: #e9eaf5;
 
   --color-navy: #2e3192;
+  /* The homepage's blue: darker than the logo navy, and a truer blue. */
+  --color-court: #0c2c72;
 
   --color-shuttle-50: #fafaff;
   --color-shuttle-100: #f2f3fa;
@@ -118,6 +120,20 @@
   }
   .btn-dark:hover {
     background: var(--color-ink-800);
+  }
+
+  .btn-white {
+    display: inline-block;
+    border-radius: 0.5rem;
+    background: #fff;
+    padding: 0.8rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-volt-600);
+    transition: background-color 0.15s ease;
+  }
+  .btn-white:hover {
+    background: var(--color-shuttle-100);
   }
 
   .btn-ghost {

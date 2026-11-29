@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+---
+
+<Base title="Sign-up received" description="Thanks — your sign-up is with the BAPN coaching team.">
+  <section class="court-lines bg-ink-900">
+    <div class="container-x py-16 md:py-24">
+      <p class="eyebrow text-volt-300">Received</p>
+      <h1 class="mt-4 max-w-2xl text-h1 font-black leading-[1.05] tracking-tight text-white">
+        Thanks — your sign-up is with our coaches
+      </h1>
+      <p class="mt-5 max-w-xl text-lg text-ink-200">
+        This doesn't guarantee a place yet. Here's what happens next:
+      </p>
+      <ol class="mt-6 max-w-xl space-y-4 text-ink-200">
+        {
+          [
+            ['Our coaches review it', 'They check availability and the most suitable group.'],
+            ['We email you', 'Usually within two working days, with your group, term dates and how to pay.'],
+            ['Pay before the first session', 'Your place is confirmed once the fee is paid.'],
+          ].map(([t, b], i) => (
+            <li class="flex gap-3">
+              <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-volt-500 text-xs font-black text-white">{i + 1}</span>
+              <span>
+                <span class="block font-bold text-white">{t}</span>
+                <span class="mt-0.5 block text-sm">{b}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-6 max-w-xl text-sm text-ink-300">
+        Nothing from us after two working days? Check your junk folder, then email
+        <a href={`mailto:${site.email}`} class="font-semibold text-white underline">{site.email}</a>.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/" class="btn-primary">Back to the home page</a>
+        <a href="/programmes" class="btn-ghost-light">See the programmes</a>
+      </div>
+    </div>
+  </section>
+</Base>

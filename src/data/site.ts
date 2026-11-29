@@ -22,6 +22,10 @@ export type Coach = {
 
 export type Program = {
   slug: string;
+  /** Short group code shown as a badge, e.g. "JT4". Camps and social have none. */
+  code?: string;
+  /** The level name on its own, e.g. "Foundation". */
+  level?: string;
   name: string;
   group: 'junior' | 'adult' | 'camp' | 'social';
   audience: string;
@@ -33,7 +37,6 @@ export type Program = {
   capacity: number;
   entry: 'open' | 'selection';
   note: string;
-  featured?: boolean;
 };
 
 export type TermFee = {
@@ -80,6 +83,8 @@ export type Partner = {
   blurb: string;
   logo: string;
   logoBg: 'light' | 'dark';
+  /** 'large' for a logo with a lot of space around it, so it reads the same size as the others. */
+  logoSize?: string;
 };
 
 export type Tier = {
@@ -103,9 +108,12 @@ export type Site = {
   venue: { name: string; address: string; suburb: string; mapQuery: string };
   legal: { entity: string; nzbn: string; tradingAs: string };
   socials: Social[];
+  wechatId: string;
 };
 
 export type Stat = { value: string; label: string };
+
+export type Testimonial = { by: string; excerpt: string; full: string[] };
 
 export const site: Site = content.site;
 export const stats: Stat[] = content.stats;
@@ -113,6 +121,7 @@ export const coaches: Coach[] = content.coaches as Coach[];
 export const programs: Program[] = content.programs as Program[];
 export const memberships: Memberships = content.memberships;
 export const news: NewsItem[] = content.news;
+export const testimonials: Testimonial[] = content.testimonials;
 export const partners: Partner[] = content.partners as Partner[];
 export const sponsorship: { intro: string; tiers: Tier[] } = content.sponsorship;
 export const schools: {
@@ -121,13 +130,39 @@ export const schools: {
   schools: { name: string; note: string }[];
 } = content.schools;
 
+/** "Mon–Fri" for a full week, otherwise "Mon & Wed". */
+export const daysLabel = (days: string[]) =>
+  days.length === 5 && days[0] === 'Mon' && days[4] === 'Fri' ? 'Mon–Fri' : days.join(' & ');
+
+/** New players can try one session free in the open groups. */
+export const trial = { label: 'Book a free trial', href: '/sign-up?trial=1' };
+export const trialNote = 'New players · one session · open groups';
+
+export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
+
 /** Site navigation is structural, not content — it stays in code. */
-export const nav = [
-  { label: 'About', href: '/about' },
-  { label: 'Programmes', href: '/programmes' },
+export const nav: NavItem[] = [
+  {
+    label: 'About BAPN',
+    href: '/about',
+    children: [
+      { label: 'About BAPN', href: '/about' },
+      { label: 'Coaches', href: '/coaches' },
+    ],
+  },
+  {
+    label: 'Programmes',
+    href: '/programmes',
+    children: [
+      { label: 'Juniors', href: '/programmes#juniors' },
+      { label: 'Adults', href: '/programmes#adults' },
+      { label: 'Private coaching', href: '/programmes#private' },
+      { label: 'Holiday camps', href: '/programmes#camps' },
+    ],
+  },
   { label: 'Membership', href: '/membership' },
   { label: 'Schools', href: '/schools' },
-  { label: 'News', href: '/news' },
+  { label: 'News and Gallery', href: '/news' },
   { label: 'Partners', href: '/partners' },
   { label: 'Contact', href: '/contact' },
 ];

@@ -25,8 +25,13 @@
       {
         "label": "Instagram",
         "href": "https://www.instagram.com/bapn_chc/"
+      },
+      {
+        "label": "WeChat",
+        "href": "#wechat"
       }
-    ]
+    ],
+    "wechatId": "Bapn2023"
   },
   "stats": [
     {
@@ -34,8 +39,8 @@
       "label": "Level 1 & 2 certified head coaches"
     },
     {
-      "value": "7–17",
-      "label": "Junior tiers from foundation to elite"
+      "value": "7+",
+      "label": "Junior groups from Foundation to Elite"
     },
     {
       "value": "Adults",
@@ -68,10 +73,11 @@
       "role": "Head Coach & Academy Director",
       "creds": [
         "BWF Level 1",
-        "Shuttle Time"
+        "Shuttle Time",
+        "Previous Head Coach, Badminton Canterbury"
       ],
       "years": "9 years coaching",
-      "bio": "Chinese National Level 1 athlete with over ten years of coaching. Builds resilience, confidence and a strong work ethic alongside the badminton.",
+      "bio": "Chinese National Level 1 athlete with 9 years of coaching. Builds resilience, confidence and a strong work ethic alongside the badminton.",
       "focus": "Intermediate to advanced singles and mixed players",
       "photo": "alex-zhao"
     },
@@ -96,11 +102,11 @@
       "role": "Head Coach & Academy Director",
       "creds": [
         "Badminton NZ Level 2",
-        "Head Coach, Badminton Canterbury",
+        "Previous Head Coach, Badminton Canterbury",
         "Head Coach, Badminton Mainland"
       ],
       "years": "20 years coaching",
-      "bio": "Canterbury head coach for more than 20 years, with players who've gone on to compete internationally. Won three national titles at the 2026 NZ Masters.",
+      "bio": "Previous Canterbury head coach with more than 20 years of coaching, and players who've gone on to compete internationally. Won three national titles at the 2026 NZ Masters.",
       "focus": "Junior to senior high-performance development — singles and doubles, competition preparation",
       "photo": null
     },
@@ -167,10 +173,10 @@
   "programs": [
     {
       "slug": "junior-tier-4",
-      "name": "Junior Tier 4 — Foundation",
+      "name": "JT4 Foundation",
       "group": "junior",
-      "audience": "Ages 7–10 · beginners",
-      "summary": "Grip, footwork, balance and the basic strokes — taught through games.",
+      "audience": "Beginners developing basic skills",
+      "summary": "Grips, fundamental strokes, basic footwork, coordination, confidence and enjoyment.",
       "days": [
         "Mon",
         "Wed"
@@ -180,14 +186,16 @@
       "basis": "per term",
       "capacity": 24,
       "entry": "open",
-      "note": "School terms. Two sessions a week."
+      "note": "School terms. Two sessions a week.",
+      "code": "JT4",
+      "level": "Foundation"
     },
     {
       "slug": "junior-tier-3",
-      "name": "Junior Tier 3 — Development",
+      "name": "JT3 Intermediate",
       "group": "junior",
-      "audience": "Ages 10–17 · beginners",
-      "summary": "For teens starting out or coming back. Technique and movement first, then match play.",
+      "audience": "Players with the fundamentals in place",
+      "summary": "Stroke technique, footwork patterns, consistency, court positioning and using skills in rallies.",
       "days": [
         "Mon",
         "Wed"
@@ -197,14 +205,16 @@
       "basis": "per term",
       "capacity": 24,
       "entry": "open",
-      "note": "School terms. Two sessions a week."
+      "note": "School terms. Two sessions a week.",
+      "code": "JT3",
+      "level": "Intermediate"
     },
     {
       "slug": "junior-tier-2",
-      "name": "Junior Tier 2 — Intermediate",
+      "name": "JT2 Advanced",
       "group": "junior",
-      "audience": "Ages 7–17 · intermediate",
-      "summary": "Technical and tactical work for players competing at school or club, with regular match play.",
+      "audience": "Players with a solid technical base, ready for harder training",
+      "summary": "Shot quality, rally consistency, advanced footwork, tactical awareness and competitive play.",
       "days": [
         "Mon",
         "Wed"
@@ -215,14 +225,15 @@
       "capacity": 24,
       "entry": "open",
       "note": "School terms. Two sessions a week.",
-      "featured": true
+      "code": "JT2",
+      "level": "Advanced"
     },
     {
       "slug": "junior-tier-1",
-      "name": "Junior Tier 1 — Elite",
+      "name": "JT1 Elite",
       "group": "junior",
-      "audience": "Ages 7–17 · advanced and Canterbury representatives",
-      "summary": "The performance tier. Competition preparation, plus sessions with visiting national and international coaches.",
+      "audience": "High-level juniors with competitive potential",
+      "summary": "Advanced technique, tactics, match preparation, competitive performance and long-term development.",
       "days": [
         "Tue",
         "Thu"
@@ -232,14 +243,34 @@
       "basis": "per term",
       "capacity": 24,
       "entry": "selection",
-      "note": "By selection. School terms, two sessions a week."
+      "note": "By selection. School terms, two sessions a week.",
+      "code": "JT1",
+      "level": "Elite"
+    },
+    {
+      "slug": "adult-tier-1",
+      "name": "AT1 Advanced Rep",
+      "group": "adult",
+      "audience": "Experienced players wanting stronger technique, tactics and competitive performance",
+      "summary": "Squad training for competitive adults: tactics, conditioning and tournament preparation.",
+      "days": [
+        "Tue"
+      ],
+      "time": "6:00–8:00pm",
+      "price": "$345",
+      "basis": "per term",
+      "capacity": 24,
+      "entry": "selection",
+      "note": "By selection. School terms, one session a week.",
+      "code": "AT1",
+      "level": "Advanced Rep"
     },
     {
       "slug": "adult-tier-2",
-      "name": "Adult Tier 2 — Social & Club",
+      "name": "AT2 Social / Club",
       "group": "adult",
-      "audience": "Adults · beginners and intermediate",
-      "summary": "Coached training for adults who want to improve — technique, movement and match play.",
+      "audience": "Adults wanting better skills, consistency, court movement and enjoyment",
+      "summary": "Coached training for adults who want to improve: technique, movement and match play.",
       "days": [
         "Wed"
       ],
@@ -249,30 +280,15 @@
       "capacity": 24,
       "entry": "open",
       "note": "School terms. One session a week. UCanBC members $230 a term.",
-      "featured": true
-    },
-    {
-      "slug": "adult-tier-1",
-      "name": "Adult Tier 1 — Advanced & Representative",
-      "group": "adult",
-      "audience": "Adults · advanced and Canterbury representatives",
-      "summary": "Squad training for competitive adults — tactics, conditioning and tournament preparation.",
-      "days": [
-        "Tue"
-      ],
-      "time": "6:00–8:00pm",
-      "price": "$345",
-      "basis": "per term",
-      "capacity": 24,
-      "entry": "selection",
-      "note": "By selection. School terms, one session a week."
+      "code": "AT2",
+      "level": "Social / Club"
     },
     {
       "slug": "holiday-camp",
       "name": "Holiday Camp",
       "group": "camp",
-      "audience": "Ages 7–17 · all levels",
-      "summary": "A full week of coaching, games and tournament play. One booking covers every day.",
+      "audience": "Ages 7+ · all levels",
+      "summary": "A full week of coaching, games and tournament play. One sign-up covers every day.",
       "days": [
         "Mon",
         "Tue",
@@ -285,8 +301,7 @@
       "basis": "per camp",
       "capacity": 35,
       "entry": "open",
-      "note": "First or second week of each school holiday. Enrolments close the Monday before.",
-      "featured": true
+      "note": "First or second week of each school holiday. Enrolments close the Monday before."
     },
     {
       "slug": "social-club",
@@ -302,7 +317,7 @@
       "basis": "per session",
       "capacity": 50,
       "entry": "open",
-      "note": "Every Saturday. No booking needed."
+      "note": "Every Saturday."
     }
   ],
   "memberships": {
@@ -328,13 +343,13 @@
         "name": "Individual Membership",
         "price": "$100",
         "cadence": "per year",
-        "alt": "or $60 for a half-year, from July",
+        "alt": "or $70 for a half-year, from July",
         "blurb": "For any junior or adult player.",
         "features": [
           "Priority registration for all four training terms",
           "$25 off every term's training fee — up to $100 a year",
           "Priority entry to BAPN holiday camps",
-          "Partner perks: 15% off gear and a free restring at My Badminton Shop; member rates with Chiro Jacob and Halo Health Physio",
+          "Partner perks: 15% off gear and 1 free restring at My Badminton Shop; a free initial assessment with Chiro Jacob and with Halo Health Physio",
           "$10 off private coaching sessions with our head coaches",
           "Free BAPN T-shirt or grip pack when you join",
           "Priority entry to annual events"
@@ -349,20 +364,21 @@
         "features": [
           "Every Individual Membership benefit, for each family member",
           "$30 off every term's training fee, for each family member",
-          "Family priority booking for term training and holiday camps",
-          "One free one-hour family private session with a head coach, once a year",
-          "Partner perks shared across the whole family"
+          "Family priority sign-up for term training and holiday camps",
+          "One free one-hour family private session with a head coach, once a year"
         ],
         "featured": true
       }
     ],
     "referral": {
-      "headline": "Bring a friend. You both save $30.",
-      "body": "Refer a friend who's new to BAPN. They get $30 off their first term. Once they've completed it, you get $30 off your next one.",
+      "headline": "Bring a friend and you both save $30",
+      "body": "Refer a friend who's new to BAPN and you both get $30 off your training.",
       "rules": [
-        "Your friend must be new to BAPN",
-        "One referral credit per player per term",
-        "Credits apply to your next term — no cash, no transfers"
+        "Your friend must be new to BAPN and not have joined any group before",
+        "One referral credit per player, per term",
+        "Your friend gets a $30 credit on their first term",
+        "Once they've completed that term, you get a $30 credit on your next one",
+        "Credits can't be refunded, transferred or swapped for cash"
       ]
     }
   },
@@ -370,14 +386,14 @@
     {
       "slug": "nz-masters-national-championships-2026",
       "title": "BAPN players and coaches shine at the NZ Masters National Championships",
-      "date": "2026",
+      "date": "September 2026",
       "category": "Results",
       "excerpt": "Coach Alfred Wong led the way with three national titles, with Mitch Hejl and Catherine Nguyen also winning gold and head coach Cici Xie reaching a final.",
       "body": [
         "BAPN players and coaches came home from the NZ Masters National Championships 2026 with a haul of titles — a proud moment for the whole academy.",
         "BAPN coach Alfred Wong led the way with three titles: Men's Singles 50+, Men's Doubles 40+ and Men's Doubles 45+. Winning in both singles and doubles across more than one age group at a national event is a remarkable achievement.",
         "Mitch Hejl won the Women's Singles 55+ title, and Catherine Nguyen won the Division 2 Mixed Doubles. BAPN head coach Cici Xie reached the final of the Women's Doubles 35+.",
-        "Ann Lee, Anna Ritche and Slava Sirotov also represented BAPN at the championships, and every one of them did the academy proud.",
+        "Ann Lee, Anna Ritchie and Slava Sirotov also represented BAPN at the championships, and every one of them did the academy proud.",
         "The results show that at BAPN, badminton isn't just for juniors. Adult players train with the same structure and high standards — and it shows when it counts."
       ],
       "photo": "p21"
@@ -385,7 +401,7 @@
     {
       "slug": "otago-u17-championships-2026",
       "title": "Elsa and Rohan dominate the 2026 Otago U17 Championships",
-      "date": "2026",
+      "date": "September 2026",
       "category": "Results",
       "excerpt": "Two BAPN juniors finished on the podium in every event they entered — two titles for Elsa, a title and a third for Rohan, and silver together in the mixed.",
       "body": [
@@ -397,9 +413,22 @@
       "photo": "otago-u17-2026"
     },
     {
+      "slug": "rangi-ruru-south-island-gold",
+      "title": "Rangi Ruru takes gold at the South Island Secondary Schools Championships",
+      "date": "June 2026",
+      "category": "Schools",
+      "excerpt": "With weekly coaching and tournament support from BAPN, Rangi Ruru's team won back-to-back gold.",
+      "body": [
+        "BAPN is proud to be the coaching partner of Rangi Ruru Girls' High School's badminton programme, and the partnership has already paid off.",
+        "With weekly coaching and tournament support from BAPN, Rangi Ruru's team won back-to-back gold at the South Island Secondary Schools Championships. It was a great result for the players and their school, and a reminder of how much school badminton can grow with the right support.",
+        "BAPN is committed to giving back to the community and helping grow the sport in Canterbury schools, and we look forward to seeing Rangi Ruru go even further."
+      ],
+      "photo": "rangi-ruru-gold"
+    },
+    {
       "slug": "juniors-national-pathway-2026",
       "title": "BAPN juniors step onto the national pathway",
-      "date": "2026",
+      "date": "February 2026",
       "category": "Pathway",
       "excerpt": "Marco Sun and Katrina Huang selected for the Badminton New Zealand U15 Development Squad, and Ray Gao invited to the U15 National Camp.",
       "body": [
@@ -409,19 +438,6 @@
         "This is exactly what BAPN's development pathway is built for: strong foundations first, then the support to take the next step when a player is ready. Congratulations, Marco, Katrina and Ray!"
       ],
       "photo": "p13"
-    },
-    {
-      "slug": "rangi-ruru-south-island-gold",
-      "title": "Rangi Ruru takes gold at the South Island Secondary Schools Championships",
-      "date": "2026",
-      "category": "Schools",
-      "excerpt": "With weekly coaching and tournament support from BAPN, Rangi Ruru's team won back-to-back gold.",
-      "body": [
-        "BAPN is proud to be the coaching partner of Rangi Ruru Girls' High School's badminton programme, and the partnership has already paid off.",
-        "With weekly coaching and tournament support from BAPN, Rangi Ruru's team won back-to-back gold at the South Island Secondary Schools Championships. It was a great result for the players and their school, and a reminder of how much school badminton can grow with the right support.",
-        "BAPN is committed to giving back to the community and helping grow the sport in Canterbury schools, and we look forward to seeing Rangi Ruru go even further."
-      ],
-      "photo": "rangi-ruru-gold"
     }
   ],
   "partners": [
@@ -430,7 +446,7 @@
       "name": "My Badminton Shop",
       "tier": "Gold partner",
       "href": "https://www.mybadmintonshop.co.nz",
-      "blurb": "Year-round sponsor. Gifts for camps and tournament winners. Members get 15% off gear and a free restring.",
+      "blurb": "Year-round sponsor. Gifts for camps and tournament winners. Members get 15% off gear and 1 free restring.",
       "logo": "my-badminton-shop",
       "logoBg": "light"
     },
@@ -439,7 +455,7 @@
       "name": "Chiro Jacob",
       "tier": "Gold partner",
       "href": "https://www.chirojacob.com",
-      "blurb": "Discounted assessments for members. Runs recovery and nutrition sessions every camp and term.",
+      "blurb": "Free initial assessment for members. Runs recovery and nutrition sessions every camp and term.",
       "logo": "chiro-jacob",
       "logoBg": "light"
     },
@@ -450,7 +466,8 @@
       "href": "https://halohealthphysio.co.nz",
       "blurb": "Free initial assessment for members. Founder Diana Chen leads our injury-awareness sessions.",
       "logo": "halo-health-physio",
-      "logoBg": "light"
+      "logoBg": "light",
+      "logoSize": "large"
     },
     {
       "slug": "ucanbc",
@@ -480,7 +497,7 @@
         "cash": "$1,500",
         "product": "$2,000+ RRP",
         "perks": [
-          "Four court-side banners at training and holiday camps",
+          "Four court-side banners at events and holiday camps",
           "Logo on the next BAPN shirt",
           "Logo on the BAPN homepage and Partners page",
           "Regular partner features on Instagram, Facebook and WeChat",
@@ -498,7 +515,7 @@
         "cash": "$1,000",
         "product": "$1,300+ RRP",
         "perks": [
-          "Three court-side banners at training and holiday camps",
+          "Three court-side banners at events and holiday camps",
           "Logo on the BAPN Partners page",
           "Partner features on Instagram, Facebook and WeChat",
           "Short video on social media promoting your business",
@@ -513,7 +530,7 @@
         "cash": "$500",
         "product": "$650+ RRP",
         "perks": [
-          "Two court-side banners at training and holiday camps",
+          "Two court-side banners at events and holiday camps",
           "Logo on the BAPN Partners page",
           "Welcome post and partner mentions on social media"
         ]
@@ -544,7 +561,39 @@
       {
         "name": "Rangi Ruru Girls' High School",
         "note": "Coaching partner. Back-to-back South Island Secondary Schools gold."
+      },
+      {
+        "name": "Westburn Primary School",
+        "note": "After-school badminton training programme. BAPN coaches run weekly sessions at the school, building skills, confidence and a love of the game."
       }
     ]
-  }
+  },
+  "testimonials": [
+    {
+      "by": "Jason, parent of Marco and Mia",
+      "excerpt": "They have developed not only as athletes but also in confidence, resilience, and sportsmanship, and are proud to now be among Canterbury’s leading junior badminton players.",
+      "full": [
+        "We are incredibly grateful for the professional coaching and support provided by BAPN. The combination of advanced badminton skills training, tactical development, recovery techniques, physiotherapy knowledge, and fun, engaging activities has helped Marco and Mia grow both as players and as individuals.",
+        "They have thoroughly enjoyed their journey at BAPN. The academy has also provided them with the rare opportunity to train and compete alongside some of the South Island’s top badminton players and participate in major tournaments, which has challenged and inspired them to continually improve.",
+        "As a result, they have developed not only as athletes but also in confidence, resilience, and sportsmanship, and are proud to now be among Canterbury’s leading junior badminton players."
+      ]
+    },
+    {
+      "by": "Cindy, parent of Jayden",
+      "excerpt": "BAPN has been so much more than just a badminton club for Jayden. It’s really become like a second family to him, a place where he feels he belongs and can enjoy doing something he truly loves.",
+      "full": [
+        "BAPN has been so much more than just a badminton club for Jayden. It’s really become like a second family to him, a place where he feels he belongs and can enjoy doing something he truly loves.",
+        "The coaches have been amazing, not just in helping him improve his badminton skills, but also in the way they’ve encouraged and supported him. It’s been lovely to see him grow in confidence, become more willing to give things a go, and believe in himself a little more.",
+        "For us, it’s not just about badminton. It’s about all the positive things that come with it — the confidence, the friendships, the encouragement and the sense of being part of something special. Jayden has also made some great mates at BAPN who share his love for the sport, and that’s been such a big part of his experience.",
+        "We’re really grateful to be part of the BAPN family!"
+      ]
+    },
+    {
+      "by": "Kim Huang, parent of Katrina",
+      "excerpt": "At BAPN, it’s not just about hitting the shuttle. Professionally tailored strength work and post-training stretching help the kids perform better and stay injury-free.",
+      "full": [
+        "At BAPN, it’s not just about hitting the shuttle. Professionally tailored strength work and post-training stretching help the kids perform better and stay injury-free. Katrina loves training alongside her friends, and it’s an experience she’ll carry for life."
+      ]
+    }
+  ]
 }

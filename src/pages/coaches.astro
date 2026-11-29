@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CoachCard from '../components/CoachCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { coaches } from '../data/site';
+import heroPhoto from '../assets/photos/coach-footwork.jpg';
+
+const headCoaches = coaches.filter((c) => c.role.startsWith('Head Coach'));
+const assistants = coaches.filter((c) => !c.role.startsWith('Head Coach'));
+---
+
+<Base
+  title="Coaches"
+  description="Meet BAPN's head coaches and assistant coaches — BWF-certified, with national playing careers and years of coaching in Canterbury."
+>
+  <PageHero
+    eyebrow="Coaches"
+    title="Coached by people who've played at the top"
+    lead="BWF-certified head coaches with national playing careers, and assistant coaches assessed and approved by BAPN."
+    photo={heroPhoto}
+    photoAlt="A BAPN coach demonstrating footwork to a junior player"
+  />
+
+  <section class="bg-shuttle-50 py-16 md:py-24">
+    <div class="container-x">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-navy">The team</p>
+        <h2 class="mt-3 text-h2 font-black tracking-tight text-ink-900">Head coaches</h2>
+        <p class="mt-4 text-ink-600">
+          BWF-certified, with playing careers at national level and years of coaching Canterbury's
+          representative players.
+        </p>
+        <p class="mt-4 inline-flex items-start gap-2 rounded-xl border border-ink-100 bg-white px-4 py-3 text-sm font-semibold text-ink-800">
+          <span class="text-volt-500" aria-hidden="true">✚</span>
+          All BAPN head coaches hold Workplace First Aid certification (October 2026).
+        </p>
+      </div>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {headCoaches.map((coach) => <CoachCard coach={coach} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-ink-100 bg-white py-16 md:py-24">
+    <div class="container-x">
+      <div class="max-w-2xl">
+        <h2 class="text-h2 font-black tracking-tight text-ink-900">Assistant coaches</h2>
+        <p class="mt-4 text-ink-600">
+          Assessed and approved by BAPN. Most hold BWF Shuttle Time certification.
+        </p>
+      </div>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
+        {assistants.map((coach) => <CoachCard coach={coach} compact />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Come and try a session"
+    body="New players can try one session free in our open groups."
+  />
+</Base>

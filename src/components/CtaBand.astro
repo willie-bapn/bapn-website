@@ -1,5 +1,5 @@
 ---
-import { cta } from '../data/site';
+import { cta, trial, trialNote } from '../data/site';
 
 interface Props {
   title?: string;
@@ -8,7 +8,7 @@ interface Props {
 
 const {
   title = 'Ready to get on court?',
-  body = 'Sign up, or ask us which programme fits.',
+  body = 'Sign up, try a session free, or ask us which programme fits.',
 } = Astro.props;
 ---
 
@@ -20,9 +20,13 @@ const {
       <h2 class="text-h2 font-black tracking-tight text-white">{title}</h2>
       <p class="mt-2 text-ink-200">{body}</p>
     </div>
-    <div class="flex flex-wrap gap-3">
-      <a href={cta.href} class="btn-primary">{cta.label}</a>
-      <a href="/contact" class="btn-ghost-light">Ask a question</a>
+    <div>
+      <div class="flex flex-wrap gap-3">
+        <a href={cta.href} class="btn-primary">{cta.label}</a>
+        <a href={trial.href} class="btn-ghost-light">{trial.label}</a>
+        <a href="/contact" class="btn-ghost-light">Ask a question</a>
+      </div>
+      <p class="mt-3 text-xs text-ink-300">Free trial: {trialNote.toLowerCase()}.</p>
     </div>
   </div>
 </section>
