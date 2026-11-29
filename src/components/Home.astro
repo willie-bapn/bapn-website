@@ -2,10 +2,6 @@
 // Homepage: one flowing page with a scroll-driven opening.
 // Motion is opt-in (html.motion, set by the script below) so the page is a
 // plain stacked layout without JavaScript or with reduced motion.
-//
-// `hero` picks the layout of the opening:
-//   full   — the photo fills the screen from the start
-//   window — a photo window grows to fill the screen, with two action tiles
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
@@ -13,25 +9,14 @@ import PartnerLogo from './PartnerLogo.astro';
 import { cta, news, partners, site, testimonials, trial, trialNote } from '../data/site';
 import coachPhoto from '../assets/photos/coach-junior.jpg';
 import overheadPhoto from '../assets/photos/hero-junior-overhead.jpg';
-import tileOne from '../assets/photos/action-smash.jpg';
-import tileTwo from '../assets/photos/action-shuttles.jpg';
 import adultsPhoto from '../assets/photos/adults-training.jpg';
 import privatePhoto from '../assets/photos/coach-footwork.jpg';
 import campPhoto from '../assets/photos/camp-group.jpg';
 import aboutPhoto from '../assets/photos/action-doubles.jpg';
 import schoolsPhoto from '../assets/photos/rangi-ruru-gold.jpg';
 
-interface Props {
-  hero?: 'full' | 'window';
-}
-const { hero = 'full' } = Astro.props;
-
-// Each opening has its own picture.
-const heroPhoto = hero === 'full' ? overheadPhoto : coachPhoto;
-const heroAlt =
-  hero === 'full'
-    ? 'A BAPN junior looking up to play an overhead shot'
-    : 'A BAPN coach helping a young junior with their racket grip';
+const heroPhoto = overheadPhoto;
+const heroAlt = 'A BAPN junior looking up to play an overhead shot';
 
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', {
   eager: true,
@@ -49,7 +34,7 @@ const strengths = [
 <Base title={site.name}>
   <!-- Opening: pinned, plays as you scroll -->
   <section class="hp-pin bg-court text-white" data-pin>
-    <div class="hp-stick" data-hero={hero}>
+    <div class="hp-stick">
       <svg class="hp-court" viewBox="0 0 610 1340" fill="none" aria-hidden="true">
         <g stroke="currentColor" stroke-width="6">
           <rect x="3" y="3" width="604" height="1334"></rect>
@@ -61,19 +46,6 @@ const strengths = [
           <line x1="305" y1="868" x2="305" y2="1337"></line>
         </g>
       </svg>
-
-      {
-        hero === 'window' && (
-          <>
-            <div class="hp-tile hp-tile-1">
-              <Image src={tileOne} alt="A BAPN player mid overhead smash" width={700} loading="eager" class="h-full w-full object-cover" />
-            </div>
-            <div class="hp-tile hp-tile-2">
-              <Image src={tileTwo} alt="A BAPN player lunging for a shuttle" width={700} loading="eager" class="h-full w-full object-cover" />
-            </div>
-          </>
-        )
-      }
 
       <div class="hp-photo">
         <div class="hp-photo-in">
@@ -109,13 +81,6 @@ const strengths = [
       </div>
 
       <p class="hp-hint" aria-hidden="true">Scroll ↓</p>
-
-      <!-- PREVIEW ONLY: lets Willie and Alex compare the two openings. Remove before go-live. -->
-      <p class="hp-switch">
-        Top layout
-        <a href="/" aria-current={hero === 'full' ? 'true' : undefined}>A</a>
-        <a href="/home-b" aria-current={hero === 'window' ? 'true' : undefined}>B</a>
-      </p>
     </div>
   </section>
 
@@ -512,36 +477,7 @@ const strengths = [
     display: none;
     background: linear-gradient(to top, var(--color-court) 4%, rgba(12, 44, 114, 0.8) 34%, rgba(12, 44, 114, 0.45) 56%, rgba(12, 44, 114, 0) 82%);
   }
-  .hp-tile {
-    display: none;
-  }
-  .hp-switch {
-    position: absolute;
-    right: 0.75rem;
-    top: 0.75rem;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.92);
-    padding: 0.3rem 0.4rem 0.3rem 0.8rem;
-    font-size: 0.7rem;
-    font-weight: 700;
-    color: var(--color-ink-900);
-  }
-  .hp-switch a {
-    display: grid;
-    height: 1.6rem;
-    width: 1.6rem;
-    place-items: center;
-    border-radius: 999px;
-    background: var(--color-ink-100);
-  }
-  .hp-switch a[aria-current] {
-    background: var(--color-volt-500);
-    color: #fff;
-  }
+
   .hp-court {
     position: absolute;
     right: -12%;
@@ -565,76 +501,22 @@ const strengths = [
     min-height: 0;
     padding: 0;
     display: block;
-    /* Where the photo window starts: its size as a share of the screen. */
-    --sx0: 0.5;
-    --sy0: 0.44;
+    /* The photo's starting size as a share of the screen: 1 fills it. */
+    --sx0: 1;
+    --sy0: 1;
   }
   @media (min-width: 768px) {
     html.motion .hp-stick {
       top: 5rem;
       height: calc(100svh - 5rem);
-      --sx0: 0.36;
-      --sy0: 0.7;
     }
   }
-  /* Layout A: the photo fills the screen from the start. */
-  html.motion .hp-stick[data-hero='full'] {
-    --sx0: 1;
-    --sy0: 1;
-  }
-  html.motion .hp-stick[data-hero='full'] .hp-grad {
+  html.motion .hp-grad {
     display: block;
   }
-  /* Keep the player in frame when the picture is cropped to a phone screen. */
-  .hp-stick[data-hero='full'] .hp-photo-img {
+  /* Keep the player in frame however the picture is cropped. */
+  .hp-photo-img {
     object-position: 37% 45%;
-  }
-  html.motion .hp-stick[data-hero='full'] .hp-court {
-    display: none;
-  }
-  /* Layout B: two action tiles sit beside the photo window, then drift away. */
-  html.motion .hp-tile {
-    position: absolute;
-    display: block;
-    overflow: hidden;
-    border-radius: 1.1rem;
-    will-change: transform, opacity;
-    box-shadow: 0 18px 40px rgba(5, 12, 40, 0.35);
-  }
-  html.motion .hp-tile-1 {
-    left: 5%;
-    top: 7%;
-    width: 37%;
-    height: 24%;
-  }
-  html.motion .hp-tile-2 {
-    left: 13%;
-    top: 34%;
-    width: 29%;
-    height: 14%;
-  }
-  @media (min-width: 768px) {
-    html.motion .hp-tile-1 {
-      left: 2.5%;
-      top: 5%;
-      width: 12%;
-      height: 25%;
-    }
-    html.motion .hp-tile-2 {
-      left: 16%;
-      top: 8%;
-      width: 17%;
-      height: 19%;
-    }
-    /* The window sits where the coach and player are in the picture. */
-    html.motion .hp-stick[data-hero='window'] {
-      --sx0: 0.5;
-      --sy0: 0.8;
-    }
-    html.motion .hp-stick[data-hero='window'] .hp-photo,
-    html.motion .hp-stick[data-hero='window'] .hp-photo-in {
-      transform-origin: 78% 50%;
-    }
   }
   html.motion .hp-court,
   html.motion .hp-photo,
@@ -642,9 +524,6 @@ const strengths = [
   html.motion .hp-head,
   html.motion .hp-cap {
     will-change: transform, opacity;
-  }
-  html.motion .hp-court {
-    display: block;
   }
   /* The window grows by scaling; the picture inside is scaled back by the
      same amount, so it stays still while more of it is uncovered. Only
@@ -746,8 +625,6 @@ const strengths = [
     const hint = el('.hp-hint');
     const grad = el('.hp-grad');
     const photoImg = el('.hp-photo-img');
-    const tile1 = el('.hp-tile-1');
-    const tile2 = el('.hp-tile-2');
 
     const clamp = (n: number) => Math.min(1, Math.max(0, n));
     const ease = (t: number) => t * t * (3 - 2 * t);
@@ -789,14 +666,6 @@ const strengths = [
       // A slow push-in on the picture itself, so the full-screen layout still moves.
       if (photoImg) photoImg.style.transform = `scale(${1 + 0.07 * p})`;
       if (grad) grad.style.opacity = String(1 - b);
-      if (tile1) {
-        tile1.style.transform = `translate3d(${-34 * a}vw, ${-14 * a}vh, 0) rotate(${-4 * a}deg)`;
-        tile1.style.opacity = String(clamp(1 - a * 1.5));
-      }
-      if (tile2) {
-        tile2.style.transform = `translate3d(${-26 * a}vw, ${10 * a}vh, 0) rotate(${3 * a}deg)`;
-        tile2.style.opacity = String(clamp(1 - a * 1.8));
-      }
       if (shade) shade.style.opacity = String(b * 0.72);
       if (head) {
         head.style.transform = `translate3d(${-90 * a}vw, 0, 0)`;
