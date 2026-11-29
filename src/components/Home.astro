@@ -371,7 +371,8 @@ const strengths = [
     line-height: 0.92;
   }
   .hp-display {
-    font-size: clamp(2.9rem, 12.5vw, 8.5rem);
+    /* Also limited by screen height, so the headline never climbs over the photo's subject. */
+    font-size: clamp(2.9rem, min(12.5vw, 15.5vh), 8.5rem);
   }
   .hp-title {
     font-size: clamp(2.6rem, 10vw, 6.5rem);
@@ -587,7 +588,7 @@ const strengths = [
   }
   /* Keep the player in frame when the picture is cropped to a phone screen. */
   .hp-stick[data-hero='full'] .hp-photo-img {
-    object-position: 37% 100%;
+    object-position: 37% 45%;
   }
   html.motion .hp-stick[data-hero='full'] .hp-court {
     display: none;
