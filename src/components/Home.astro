@@ -11,7 +11,8 @@ import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import PartnerLogo from './PartnerLogo.astro';
 import { cta, news, partners, site, testimonials, trial, trialNote } from '../data/site';
-import heroPhoto from '../assets/photos/coach-junior.jpg';
+import coachPhoto from '../assets/photos/coach-junior.jpg';
+import overheadPhoto from '../assets/photos/hero-junior-overhead.jpg';
 import tileOne from '../assets/photos/action-smash.jpg';
 import tileTwo from '../assets/photos/action-shuttles.jpg';
 import juniorsPhoto from '../assets/photos/action-net.jpg';
@@ -25,6 +26,13 @@ interface Props {
   hero?: 'full' | 'window';
 }
 const { hero = 'full' } = Astro.props;
+
+// Each opening has its own picture.
+const heroPhoto = hero === 'full' ? overheadPhoto : coachPhoto;
+const heroAlt =
+  hero === 'full'
+    ? 'A BAPN junior looking up to play an overhead shot'
+    : 'A BAPN coach helping a young junior with their racket grip';
 
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', {
   eager: true,
@@ -72,7 +80,7 @@ const strengths = [
         <div class="hp-photo-in">
           <Image
             src={heroPhoto}
-            alt="A BAPN coach helping a young junior with their racket grip"
+            alt={heroAlt}
             width={2000}
             loading="eager"
             class="hp-photo-img h-full w-full object-cover"
@@ -577,6 +585,10 @@ const strengths = [
   }
   html.motion .hp-stick[data-hero='full'] .hp-grad {
     display: block;
+  }
+  /* Keep the player in frame when the picture is cropped to a phone screen. */
+  .hp-stick[data-hero='full'] .hp-photo-img {
+    object-position: 37% 100%;
   }
   html.motion .hp-stick[data-hero='full'] .hp-court {
     display: none;
