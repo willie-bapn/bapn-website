@@ -8,6 +8,8 @@
 export const policyMeta = {
   title: 'BAPN Badminton Academy — Terms of Engagement & Player Agreement',
   effective: 'Effective from 1 January 2027 to 31 December 2027',
+  /** Same dates, for use mid-sentence. */
+  effectiveInline: 'effective from 1 January 2027 to 31 December 2027',
   applies:
     'Applies to all players, parents and guardians participating in BAPN Badminton Academy training, events and activities.',
   privacyContact: { name: 'Willie Chen', email: 'info@bapn.co.nz' },
@@ -155,6 +157,19 @@ export const sections: Section[] = [
     title: 'Agreement',
     items: [
       'By signing the player agreement, the player (and parent/guardian if under 18) confirms that they have read, understood and agree to these Terms of Engagement, including the inherent-risk acknowledgement in Section 5.',
+    ],
+  },
+  {
+    n: 16,
+    title: 'Friends Referral Programme',
+    items: [
+      'Refer a friend who is new to BAPN and you both receive $30 off your training.',
+      'The referred person must be new to BAPN and must not have joined any group before.',
+      'Each existing BAPN player is allowed one referral credit per term.',
+      "The referred player receives a $30 credit on their first term. Once the referred player has completed their first term, the referrer receives a $30 credit on the referrer's next term.",
+      'Credits received are non-refundable, non-transferable and cannot be converted to cash equivalents.',
+      'BAPN reserves the right to reject any referral.',
+      'All other BAPN policies apply.',
     ],
   },
 ];

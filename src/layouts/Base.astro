@@ -10,6 +10,10 @@ interface Props {
 }
 
 const { title, description = site.description } = Astro.props;
+// Share image for WeChat, Facebook and message previews. It needs a full
+// address: Netlify supplies the deploy's own while building.
+const origin = process.env.DEPLOY_PRIME_URL || process.env.URL || 'https://bapn.co.nz';
+const shareImage = `${origin}/og.jpg`;
 const fullTitle =
   title === site.name ? `${site.name} — ${site.longName}, Christchurch` : `${title} | ${site.name}`;
 ---
@@ -29,6 +33,11 @@ const fullTitle =
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_NZ" />
+    <meta property="og:site_name" content={site.longName} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.png" type="image/png" />
   </head>
   <body class="flex min-h-screen flex-col">

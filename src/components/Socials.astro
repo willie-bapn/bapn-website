@@ -1,0 +1,94 @@
+---
+// Facebook, Instagram and WeChat. WeChat can't be linked to directly, so its
+// button opens a small panel with BAPN's QR code and ID.
+import { Image } from 'astro:assets';
+import qr from '../assets/brand/wechat-qr.png';
+import { site } from '../data/site';
+
+interface Props {
+  /** Class for each button, so the row matches the section it sits in. */
+  linkClass: string;
+}
+
+const { linkClass } = Astro.props;
+---
+
+<div class="flex flex-wrap gap-2">
+  {
+    site.socials.map((s) =>
+      s.label === 'WeChat' ? (
+        <button type="button" class={linkClass} data-wechat-open aria-haspopup="dialog">
+          WeChat
+        </button>
+      ) : (
+        <a href={s.href} target="_blank" rel="noopener noreferrer" class={linkClass}>
+          {s.label}
+        </a>
+      ),
+    )
+  }
+</div>
+
+<!-- One panel per page, however many times the row appears. -->
+<dialog class="wechat-panel" data-wechat-panel aria-label="BAPN on WeChat">
+  <div class="p-6 text-center">
+    <p class="eyebrow text-navy">WeChat</p>
+    <p class="mt-2 text-xl font-black tracking-tight text-ink-900">Add BAPN on WeChat</p>
+    <Image
+      src={qr}
+      alt="BAPN's WeChat QR code"
+      width={520}
+      class="mx-auto mt-4 h-auto max-h-[52svh] w-auto rounded-xl border border-ink-100"
+    />
+    <p class="mt-4 text-sm text-ink-600">
+      Scan the code in WeChat, or search for our ID:
+    </p>
+    <p class="mt-1 text-lg font-black tracking-wide text-ink-900" data-wechat-id>{site.wechatId}</p>
+    <div class="mt-5 grid grid-cols-2 gap-2">
+      <button type="button" class="btn-dark" data-wechat-copy>Copy ID</button>
+      <button type="button" class="btn-ghost" data-wechat-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<style is:global>
+  .wechat-panel {
+    margin: auto;
+    width: min(92vw, 24rem);
+    max-height: 92svh;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 1.25rem;
+    padding: 0;
+    background: #fff;
+    color: var(--color-ink-900);
+  }
+  .wechat-panel::backdrop {
+    background: rgba(10, 12, 38, 0.7);
+  }
+</style>
+
+<script>
+  const panels = document.querySelectorAll<HTMLDialogElement>('[data-wechat-panel]');
+  const panel = panels[0];
+  // Keep a single panel when the row is on the page more than once.
+  panels.forEach((p, i) => i > 0 && p.remove());
+
+  document.querySelectorAll('[data-wechat-open]').forEach((b) =>
+    b.addEventListener('click', () => panel?.showModal()),
+  );
+  panel?.querySelector('[data-wechat-close]')?.addEventListener('click', () => panel.close());
+  panel?.addEventListener('click', (e) => {
+    if (e.target === panel) panel.close();
+  });
+  const copy = panel?.querySelector<HTMLButtonElement>('[data-wechat-copy]');
+  copy?.addEventListener('click', async () => {
+    const id = panel?.querySelector('[data-wechat-id]')?.textContent ?? '';
+    try {
+      await navigator.clipboard.writeText(id);
+      copy.textContent = 'Copied';
+    } catch {
+      copy.textContent = id;
+    }
+  });
+</script>
