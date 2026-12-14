@@ -4,7 +4,8 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import ProgramCard from '../components/ProgramCard.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { cta, daysLabel, programs, site, trial, trialNote } from '../data/site';
+import { camps, cta, programs, site, terms, trial, trialNote } from '../data/site';
+import type { TermKey } from '../data/site';
 import heroPhoto from '../assets/photos/coach-footwork.jpg';
 import privatePhoto from '../assets/photos/feeding-drill.jpg';
 
@@ -26,9 +27,15 @@ const tone: Record<string, string> = {
   camp: 'border-volt-500/40 bg-volt-500/10 text-ink-900',
   social: 'border-ink-200 bg-white text-ink-900',
 };
-const slotsFor = (day: string) =>
+// What's on, on a given day of a given term.
+const slotsFor = (term: TermKey, day: string) =>
   programs
-    .filter((p) => p.group !== 'camp' && p.days.includes(day))
+    .filter((p) => p.group !== 'camp')
+    .flatMap((p) =>
+      p.sessions
+        .filter((s) => s.terms.includes(term) && s.days.includes(day))
+        .map((s) => ({ slug: p.slug, name: p.name, group: p.group, time: s.time })),
+    )
     .sort((a, b) => a.time.localeCompare(b.time));
 
 const jump = [
@@ -170,10 +177,9 @@ const jump = [
         <span class="text-4xl font-black leading-none tracking-tight text-volt-500">{pad(campNo)}</span>
         <h2 class="mt-3 text-h1 font-black uppercase leading-none tracking-tight text-navy">Holiday camps</h2>
         <ul class="ticks mt-5 text-ink-600">
-          <li>{daysLabel(camp.days)}, 9am–3pm, ages 7+, every level</li>
+          <li>Mon–Fri, 9am–3pm, ages 7+, every level</li>
           <li>Skills in the morning, games and tournament play in the afternoon</li>
           <li>Recovery and nutrition sessions with our partner health professionals</li>
-          <li>School holidays — dates announced each term</li>
           <li>Can't do the full week? Choose individual days when you sign up (minimum three)</li>
         </ul>
       </div>
@@ -185,6 +191,17 @@ const jump = [
             <span class="text-sm text-ink-500">{camp.basis}</span>
           </p>
           <p class="mt-3 text-sm text-ink-600">{camp.note}</p>
+          <p class="mt-5 text-xs font-bold uppercase tracking-widest text-ink-400">Coming up</p>
+          <ul class="mt-2 divide-y divide-ink-100 text-sm">
+            {
+              camps.map((c) => (
+                <li class="flex items-baseline justify-between gap-3 py-2">
+                  <span class="font-bold text-ink-900">{c.dates}</span>
+                  <span class="text-ink-600">{c.groups}</span>
+                </li>
+              ))
+            }
+          </ul>
           <a href={`${cta.href}?programme=${camp.slug}`} class="btn-dark mt-5 w-full text-center">{cta.label} for a camp</a>
         </div>
       </div>
@@ -212,45 +229,68 @@ const jump = [
           <h2 class="mt-3 text-h2 font-black tracking-tight text-ink-900">A training week at BAPN</h2>
           <p class="mt-4 text-ink-600">
             All sessions at {site.venue.name}, {site.venue.address}, {site.venue.suburb}. Terms
-            follow the school terms; dates are published here before each one.
+            follow the school terms, and some groups change day from term to term.
           </p>
         </div>
         <a href={cta.href} class="btn-dark">{cta.label} for a programme</a>
       </div>
 
-      <!-- Phones: one row per day. Wider screens: seven columns. -->
-      <div class="mt-10 grid gap-3 md:grid-cols-7">
+      <!-- One timetable per term. With JavaScript the buttons switch between them. -->
+      <div class="mt-8 flex flex-wrap gap-2" data-term-tabs hidden>
         {
-          days.map((day) => {
-            const slots = slotsFor(day);
-            return (
-              <div
-                class:list={[
-                  'flex items-start gap-3 rounded-2xl border border-ink-100 bg-shuttle-50 p-3 md:block',
-                  slots.length === 0 && 'hidden md:block',
-                ]}
-              >
-                <p class="w-12 shrink-0 pt-3 text-xs font-bold uppercase tracking-widest text-ink-400 md:w-auto md:pt-0 md:text-center">
-                  {day}
-                </p>
-                <div class="grid flex-1 gap-2 md:mt-3">
-                  {slots.length === 0 ? (
-                    <p class="py-6 text-center text-xs text-ink-400">—</p>
-                  ) : (
-                    slots.map((slot) => (
-                      <a href={`#${slot.slug}`} class={`block rounded-xl border p-3 ${tone[slot.group]}`}>
-                        <p class="text-[0.7rem] font-semibold opacity-80">{slot.time}</p>
-                        <p class="mt-1 text-sm font-bold leading-snug">{slot.name}</p>
-                      </a>
-                    ))
-                  )}
-                </div>
-              </div>
-            );
-          })
+          terms.map((t, i) => (
+            <button
+              type="button"
+              class="term-tab"
+              data-term-tab={t.key}
+              aria-pressed={i === 0 ? 'true' : 'false'}
+            >
+              {t.name}
+            </button>
+          ))
         }
       </div>
-      <p class="mt-4 text-xs text-ink-400">Holiday camps aren't shown — they run 9am–3pm, Monday to Friday, in the school holidays.</p>
+
+      {
+        terms.map((t, i) => (
+          <div class="mt-6" data-term-panel={t.key}>
+            <p class="text-sm text-ink-600">
+              <strong class="text-ink-900">{t.name} 2027:</strong> {t.dates}
+            </p>
+            <!-- Phones: one row per day. Wider screens: seven columns. -->
+            <div class="mt-4 grid gap-3 md:grid-cols-7">
+              {days.map((day) => {
+                const slots = slotsFor(t.key, day);
+                return (
+                  <div
+                    class:list={[
+                      'flex items-start gap-3 rounded-2xl border border-ink-100 bg-shuttle-50 p-3 md:block',
+                      slots.length === 0 && 'hidden md:block',
+                    ]}
+                  >
+                    <p class="w-12 shrink-0 pt-3 text-xs font-bold uppercase tracking-widest text-ink-500 md:w-auto md:pt-0 md:text-center">
+                      {day}
+                    </p>
+                    <div class="grid flex-1 gap-2 md:mt-3">
+                      {slots.length === 0 ? (
+                        <p class="py-6 text-center text-xs text-ink-400">—</p>
+                      ) : (
+                        slots.map((slot) => (
+                          <a href={`#${slot.slug}`} class={`block rounded-xl border p-3 ${tone[slot.group]}`}>
+                            <p class="text-[0.7rem] font-semibold opacity-80">{slot.time}</p>
+                            <p class="mt-1 text-sm font-bold leading-snug">{slot.name}</p>
+                          </a>
+                        ))
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))
+      }
+      <p class="mt-4 text-xs text-ink-500">Holiday camps aren't shown — they run 9am–3pm, Monday to Friday, in the school holidays.</p>
     </div>
   </section>
 
@@ -278,3 +318,35 @@ const jump = [
     body="Tell us the player's age and experience. We'll point you at the right one."
   />
 </Base>
+
+<style is:global>
+  .term-tab {
+    border-radius: 999px;
+    border: 1px solid var(--color-ink-200);
+    padding: 0.55rem 1.1rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-ink-800);
+  }
+  .term-tab[aria-pressed='true'] {
+    border-color: var(--color-court);
+    background: var(--color-court);
+    color: #fff;
+  }
+</style>
+
+<script>
+  // Show one term's timetable at a time.
+  const tabs = document.querySelector<HTMLElement>('[data-term-tabs]');
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-term-tab]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-term-panel]')];
+  const pick = (key: string) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.termTab === key)));
+    panels.forEach((p) => (p.hidden = p.dataset.termPanel !== key));
+  };
+  if (tabs && buttons.length) {
+    tabs.hidden = false;
+    buttons.forEach((b) => b.addEventListener('click', () => pick(b.dataset.termTab!)));
+    pick(buttons[0].dataset.termTab!);
+  }
+</script>

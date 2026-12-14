@@ -3,10 +3,10 @@
 // Motion is opt-in (html.motion, set by the script below) so the page is a
 // plain stacked layout without JavaScript or with reduced motion.
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import PartnerLogo from './PartnerLogo.astro';
-import { cta, news, partners, site, testimonials, trial, trialNote } from '../data/site';
+import { cta, partners, site, testimonials, trial, trialNote } from '../data/site';
+import { getNews, slugOf } from '../data/news';
 import coachPhoto from '../assets/photos/coach-junior.jpg';
 import overheadPhoto from '../assets/photos/hero-junior-overhead.jpg';
 import adultsPhoto from '../assets/photos/adults-training.jpg';
@@ -18,10 +18,7 @@ import schoolsPhoto from '../assets/photos/rangi-ruru-gold.jpg';
 const heroPhoto = overheadPhoto;
 const heroAlt = 'A BAPN junior looking up to play an overhead shot';
 
-const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', {
-  eager: true,
-});
-const photoFor = (name: string) => photos[`../assets/photos/${name}.jpg`]?.default;
+const news = (await getNews()).slice(0, 6);
 
 const strengths = [
   ['Experienced coaching team', 'Qualified coaches with long playing and coaching careers.'],
@@ -233,18 +230,15 @@ const strengths = [
     </div>
     <div class="hp-strip mt-10" data-reveal>
       {
-        news.map((item) => {
-          const photo = photoFor(item.photo);
-          return (
-            <a href={`/news/${item.slug}`} class="hp-strip-card">
-              {photo && (
-                <Image src={photo} alt="" width={800} height={600} class="aspect-4/3 w-full rounded-2xl object-cover object-top" />
-              )}
-              <p class="mt-3 text-xs font-bold uppercase tracking-widest text-volt-500">{item.category}</p>
-              <h3 class="mt-1 text-lg font-bold leading-snug text-ink-900">{item.title}</h3>
-            </a>
-          );
-        })
+        news.map((item) => (
+          <a href={`/news/${slugOf(item)}`} class="hp-strip-card">
+            {item.data.photo && (
+              <Image src={item.data.photo} alt="" width={800} height={600} class="aspect-4/3 w-full rounded-2xl object-cover object-top" />
+            )}
+            <p class="mt-3 text-xs font-bold uppercase tracking-widest text-volt-500">{item.data.category}</p>
+            <h3 class="mt-1 text-lg font-bold leading-snug text-ink-900">{item.data.title}</h3>
+          </a>
+        ))
       }
     </div>
     <div class="container-x">
@@ -259,7 +253,8 @@ const strengths = [
         }
       </div>
       <div class="mt-8 flex flex-wrap gap-3" data-reveal>
-        <a href="/news" class="btn-dark">All news and gallery</a>
+        <a href="/news" class="btn-dark">All news</a>
+        <a href="/gallery" class="btn-ghost">Photo gallery</a>
         <a href="/about#families" class="btn-ghost">Read the full stories</a>
       </div>
     </div>

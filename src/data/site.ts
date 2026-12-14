@@ -20,6 +20,10 @@ export type Coach = {
   photo: string | null;
 };
 
+export type TermKey = 't1' | 't2' | 't3' | 't4';
+export type Term = { key: TermKey; name: string; dates: string };
+export type Session = { terms: TermKey[]; days: string[]; time: string };
+
 export type Program = {
   slug: string;
   /** Short group code shown as a badge, e.g. "JT4". Camps and social have none. */
@@ -30,8 +34,8 @@ export type Program = {
   group: 'junior' | 'adult' | 'camp' | 'social';
   audience: string;
   summary: string;
-  days: string[];
-  time: string;
+  /** When it runs. One entry if every term is the same, more if the day or time changes. */
+  sessions: Session[];
   price: string;
   basis: string;
   capacity: number;
@@ -62,17 +66,6 @@ export type Memberships = {
   termFees: TermFee[];
   plans: Plan[];
   referral: { headline: string; body: string; rules: string[] };
-};
-
-export type NewsItem = {
-  slug: string;
-  title: string;
-  date: string;
-  category: string;
-  excerpt: string;
-  body: string[];
-  /** Basename of a file in src/assets/photos/ */
-  photo: string;
 };
 
 export type Partner = {
@@ -119,8 +112,9 @@ export const site: Site = content.site;
 export const stats: Stat[] = content.stats;
 export const coaches: Coach[] = content.coaches as Coach[];
 export const programs: Program[] = content.programs as Program[];
+export const terms: Term[] = content.terms as Term[];
+export const camps: { dates: string; groups: string }[] = content.camps;
 export const memberships: Memberships = content.memberships;
-export const news: NewsItem[] = content.news;
 export const testimonials: Testimonial[] = content.testimonials;
 export const partners: Partner[] = content.partners as Partner[];
 export const sponsorship: { intro: string; tiers: Tier[] } = content.sponsorship;
@@ -133,6 +127,15 @@ export const schools: {
 /** "Mon–Fri" for a full week, otherwise "Mon & Wed". */
 export const daysLabel = (days: string[]) =>
   days.length === 5 && days[0] === 'Mon' && days[4] === 'Fri' ? 'Mon–Fri' : days.join(' & ');
+
+/** "Terms 1–2", "Term 3", or "" when it covers the whole year. */
+export const termsLabel = (keys: TermKey[]) => {
+  if (keys.length === terms.length) return '';
+  const nums = keys.map((k) => Number(k.slice(1)));
+  const run = nums.every((n, i) => i === 0 || n === nums[i - 1] + 1);
+  if (nums.length === 1) return `Term ${nums[0]}`;
+  return run ? `Terms ${nums[0]}–${nums[nums.length - 1]}` : `Terms ${nums.join(', ')}`;
+};
 
 /** New players can try one session free in the open groups. */
 export const trial = { label: 'Book a free trial', href: '/sign-up?trial=1' };

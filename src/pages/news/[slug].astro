@@ -1,33 +1,35 @@
 ---
 import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { news } from '../../data/site';
+import { dateLabel, getNews, slugOf } from '../../data/news';
 
-export function getStaticPaths() {
-  return news.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+export async function getStaticPaths() {
+  const news = await getNews();
+  return news.map((item) => ({
+    params: { slug: slugOf(item) },
+    props: { item, others: news.filter((n) => n.id !== item.id).slice(0, 3) },
+  }));
 }
 
-const { item } = Astro.props;
-const photos = import.meta.glob<{ default: ImageMetadata }>('../../assets/photos/*.jpg', {
-  eager: true,
-});
-const photo = photos[`../../assets/photos/${item.photo}.jpg`]?.default;
-const others = news.filter((n) => n.slug !== item.slug).slice(0, 3);
+const { item, others } = Astro.props;
+const { Content } = await render(item);
 ---
 
-<Base title={item.title} description={item.excerpt}>
+<Base title={item.data.title} description={item.data.excerpt}>
   <article>
     <header class="court-lines bg-ink-900">
       <div class="container-x py-14 md:py-20">
         <a href="/news" class="text-sm font-semibold text-ink-300 transition hover:text-volt-300">← All news</a>
         <div class="mt-6 flex items-center gap-3 text-xs">
-          <span class="rounded-full bg-volt-500 px-2.5 py-1 font-bold text-white">{item.category}</span>
-          <time class="font-medium text-ink-300">{item.date}</time>
+          <span class="rounded-full bg-volt-500 px-2.5 py-1 font-bold text-white">{item.data.category}</span>
+          <time class="font-medium text-ink-300" datetime={item.data.date.toISOString().slice(0, 10)}>
+            {dateLabel(item.data.date)}
+          </time>
         </div>
         <h1 class="mt-4 max-w-3xl text-balance text-h1 font-black leading-[1.05] tracking-tight text-white">
-          {item.title}
+          {item.data.title}
         </h1>
       </div>
     </header>
@@ -36,14 +38,14 @@ const others = news.filter((n) => n.slug !== item.slug).slice(0, 3);
       <div class="container-x grid gap-10 lg:grid-cols-12">
         <div class="lg:col-span-8">
           {
-            photo && (
+            item.data.photo && (
               <div class="overflow-hidden rounded-2xl border border-ink-100">
-                <Image src={photo} alt="" width={1200} class="h-auto w-full" />
+                <Image src={item.data.photo} alt="" width={1200} class="h-auto w-full" />
               </div>
             )
           }
-          <div class="mt-8 space-y-5 text-lg leading-relaxed text-ink-700">
-            {item.body.map((p) => <p>{p}</p>)}
+          <div class="article mt-8">
+            <Content />
           </div>
         </div>
         <aside class="lg:col-span-4">
@@ -53,10 +55,10 @@ const others = news.filter((n) => n.slug !== item.slug).slice(0, 3);
               others.map((n) => (
                 <li>
                   <a
-                    href={`/news/${n.slug}`}
+                    href={`/news/${slugOf(n)}`}
                     class="block rounded-xl border border-ink-100 bg-white p-4 text-sm font-bold leading-snug text-ink-900 transition hover:border-navy/40"
                   >
-                    {n.title}
+                    {n.data.title}
                   </a>
                 </li>
               ))

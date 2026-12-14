@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+#
+# BAPN admin: news articles and the photo gallery.
+# Saving here commits to GitHub, and Netlify rebuilds the site about a minute later.
+# Sign-in is by GitHub, through Netlify (Project configuration > Security > OAuth).
+
+backend:
+  name: github
+  repo: willie-bapn/bapn-website
+  branch: main
+  commit_messages:
+    create: 'Admin: add {{collection}} "{{slug}}"'
+    update: 'Admin: update {{collection}} "{{slug}}"'
+    delete: 'Admin: delete {{collection}} "{{slug}}"'
+    uploadMedia: 'Admin: upload "{{path}}"'
+    deleteMedia: 'Admin: delete "{{path}}"'
+
+site_url: https://bapn.co.nz
+logo:
+  src: /favicon.png
+
+# Only used for files added outside an article or album.
+media_folder: /src/assets/uploads
+public_folder: /src/assets/uploads
+
+# Leave out empty optional fields, so the site build accepts every entry.
+output:
+  omit_empty_optional_fields: true
+
+# Every photo is shrunk on the way in: phone photos are several megabytes,
+# and the site only needs about 2000 pixels across.
+media_libraries:
+  default:
+    config:
+      max_file_size: 20000000
+      slugify_filename: true
+      transformations:
+        raster_image:
+          format: webp
+          quality: 85
+          width: 2048
+          height: 2048
+
+collections:
+  - name: news
+    label: News
+    label_singular: news article
+    description: Results, selections, camps and events. The newest article shows first.
+    icon: newspaper
+    folder: src/content/news
+    path: '{{slug}}/index'
+    media_folder: ''
+    public_folder: ''
+    create: true
+    slug: '{{title}}'
+    summary: '{{title}}'
+    sortable_fields:
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    fields:
+      - { name: title, label: Title, hint: 'For example: Elsa and Rohan dominate the Otago U17 Championships' }
+      - name: date
+        label: Date
+        widget: datetime
+        type: date
+        default: '{{now}}'
+        hint: The month and year show on the site.
+      - name: category
+        label: Category
+        widget: select
+        default: Results
+        options:
+          - Results
+          - Pathway
+          - Schools
+          - Holiday camps
+          - Health and education
+          - Community events
+      - name: excerpt
+        label: Short summary
+        widget: text
+        hint: One or two sentences. Shown on the News page and when the article is shared.
+      - name: photo
+        label: Main photo
+        widget: image
+        required: false
+        hint: Check that everyone shown has photo consent ticked on their Player Agreement.
+      - name: body
+        label: Article
+        widget: markdown
+        buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote]
+        editor_components: [image]
+
+  - name: gallery
+    label: Photo gallery
+    label_singular: photo album
+    description: One album per occasion, for example a holiday camp or a tournament.
+    icon: photo_library
+    folder: src/content/gallery
+    path: '{{slug}}/index'
+    media_folder: ''
+    public_folder: ''
+    create: true
+    slug: '{{title}}'
+    summary: '{{title}}'
+    sortable_fields:
+      fields: [date, title]
+      default:
+        field: date
+        direction: descending
+    fields:
+      - { name: title, label: Album title, hint: 'For example: January holiday camp 2027' }
+      - name: date
+        label: Date
+        widget: datetime
+        type: date
+        default: '{{now}}'
+        hint: The newest album shows first.
+      - name: photos
+        label: Photos
+        widget: image
+        multiple: true
+        min: 1
+        max: 40
+        hint: Choose several at once. Each photo is shrunk automatically as it uploads.
+      - name: consent_checked_by
+        label: Photo consent checked by
+        hint: Your name. Only add photos where everyone shown has photo consent ticked on their Player Agreement.

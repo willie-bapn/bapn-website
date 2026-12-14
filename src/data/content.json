@@ -177,18 +177,36 @@
       "group": "junior",
       "audience": "Beginners developing basic skills",
       "summary": "Grips, fundamental strokes, basic footwork, coordination, confidence and enjoyment.",
-      "days": [
-        "Mon",
-        "Wed"
-      ],
-      "time": "4:00–5:30pm",
       "price": "$575",
       "basis": "per term",
       "capacity": 24,
       "entry": "open",
-      "note": "School terms. Two sessions a week.",
+      "note": "School terms. The day changes from Term 3.",
       "code": "JT4",
-      "level": "Foundation"
+      "level": "Foundation",
+      "sessions": [
+        {
+          "terms": [
+            "t1",
+            "t2"
+          ],
+          "days": [
+            "Mon",
+            "Wed"
+          ],
+          "time": "4:00–5:30pm"
+        },
+        {
+          "terms": [
+            "t3",
+            "t4"
+          ],
+          "days": [
+            "Fri"
+          ],
+          "time": "4:00–5:30pm"
+        }
+      ]
     },
     {
       "slug": "junior-tier-3",
@@ -196,18 +214,28 @@
       "group": "junior",
       "audience": "Players with the fundamentals in place",
       "summary": "Stroke technique, footwork patterns, consistency, court positioning and using skills in rallies.",
-      "days": [
-        "Mon",
-        "Wed"
-      ],
-      "time": "4:00–5:30pm",
       "price": "$575",
       "basis": "per term",
       "capacity": 24,
       "entry": "open",
       "note": "School terms. Two sessions a week.",
       "code": "JT3",
-      "level": "Intermediate"
+      "level": "Intermediate",
+      "sessions": [
+        {
+          "terms": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "days": [
+            "Mon",
+            "Wed"
+          ],
+          "time": "4:00–5:30pm"
+        }
+      ]
     },
     {
       "slug": "junior-tier-2",
@@ -215,18 +243,28 @@
       "group": "junior",
       "audience": "Players with a solid technical base, ready for harder training",
       "summary": "Shot quality, rally consistency, advanced footwork, tactical awareness and competitive play.",
-      "days": [
-        "Mon",
-        "Wed"
-      ],
-      "time": "5:30–7:00pm",
       "price": "$575",
       "basis": "per term",
       "capacity": 24,
       "entry": "open",
       "note": "School terms. Two sessions a week.",
       "code": "JT2",
-      "level": "Advanced"
+      "level": "Advanced",
+      "sessions": [
+        {
+          "terms": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "days": [
+            "Mon",
+            "Wed"
+          ],
+          "time": "5:30–7:00pm"
+        }
+      ]
     },
     {
       "slug": "junior-tier-1",
@@ -234,18 +272,28 @@
       "group": "junior",
       "audience": "High-level juniors with competitive potential",
       "summary": "Advanced technique, tactics, match preparation, competitive performance and long-term development.",
-      "days": [
-        "Tue",
-        "Thu"
-      ],
-      "time": "4:00–6:00pm",
       "price": "$575",
       "basis": "per term",
       "capacity": 24,
       "entry": "selection",
       "note": "By selection. School terms, two sessions a week.",
       "code": "JT1",
-      "level": "Elite"
+      "level": "Elite",
+      "sessions": [
+        {
+          "terms": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "days": [
+            "Tue",
+            "Thu"
+          ],
+          "time": "4:00–6:00pm"
+        }
+      ]
     },
     {
       "slug": "adult-tier-1",
@@ -253,17 +301,27 @@
       "group": "adult",
       "audience": "Experienced players wanting stronger technique, tactics and competitive performance",
       "summary": "Squad training for competitive adults: tactics, conditioning and tournament preparation.",
-      "days": [
-        "Tue"
-      ],
-      "time": "6:00–8:00pm",
       "price": "$345",
       "basis": "per term",
       "capacity": 24,
       "entry": "selection",
       "note": "By selection. School terms, one session a week.",
       "code": "AT1",
-      "level": "Advanced Rep"
+      "level": "Advanced Rep",
+      "sessions": [
+        {
+          "terms": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "days": [
+            "Tue"
+          ],
+          "time": "6:00–8:00pm"
+        }
+      ]
     },
     {
       "slug": "adult-tier-2",
@@ -271,17 +329,51 @@
       "group": "adult",
       "audience": "Adults wanting better skills, consistency, court movement and enjoyment",
       "summary": "Coached training for adults who want to improve: technique, movement and match play.",
-      "days": [
-        "Wed"
-      ],
-      "time": "7:00–9:00pm",
       "price": "$345",
       "basis": "per term",
       "capacity": 24,
       "entry": "open",
-      "note": "School terms. One session a week. UCanBC members $230 a term.",
+      "note": "School terms. One session a week; the night changes each term. UCanBC members $230 a term.",
       "code": "AT2",
-      "level": "Social / Club"
+      "level": "Social / Club",
+      "sessions": [
+        {
+          "terms": [
+            "t1"
+          ],
+          "days": [
+            "Fri"
+          ],
+          "time": "5:30–7:30pm"
+        },
+        {
+          "terms": [
+            "t2"
+          ],
+          "days": [
+            "Tue"
+          ],
+          "time": "8:00–10:00pm"
+        },
+        {
+          "terms": [
+            "t3"
+          ],
+          "days": [
+            "Thu"
+          ],
+          "time": "6:00–8:00pm"
+        },
+        {
+          "terms": [
+            "t4"
+          ],
+          "days": [
+            "Wed"
+          ],
+          "time": "7:00–9:00pm"
+        }
+      ]
     },
     {
       "slug": "holiday-camp",
@@ -289,19 +381,29 @@
       "group": "camp",
       "audience": "Ages 7+ · all levels",
       "summary": "A full week of coaching, games and tournament play. One sign-up covers every day.",
-      "days": [
-        "Mon",
-        "Tue",
-        "Wed",
-        "Thu",
-        "Fri"
-      ],
-      "time": "9:00am–3:00pm",
       "price": "$345",
       "basis": "per camp",
       "capacity": 35,
       "entry": "open",
-      "note": "First or second week of each school holiday. Enrolments close the Monday before."
+      "note": "School holidays. Enrolments close the Monday before.",
+      "sessions": [
+        {
+          "terms": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "days": [
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ],
+          "time": "9:00am–3:00pm"
+        }
+      ]
     },
     {
       "slug": "social-club",
@@ -309,15 +411,25 @@
       "group": "social",
       "audience": "Adults and families · all levels",
       "summary": "Open play every Saturday night. Turn up, pay on the night, get a game.",
-      "days": [
-        "Sat"
-      ],
-      "time": "7:30–9:30pm",
       "price": "$10",
       "basis": "per session",
       "capacity": 50,
       "entry": "open",
-      "note": "Every Saturday."
+      "note": "Every Saturday, including school holidays.",
+      "sessions": [
+        {
+          "terms": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "days": [
+            "Sat"
+          ],
+          "time": "7:30–9:30pm"
+        }
+      ]
     }
   ],
   "memberships": {
@@ -382,64 +494,6 @@
       ]
     }
   },
-  "news": [
-    {
-      "slug": "nz-masters-national-championships-2026",
-      "title": "BAPN players and coaches shine at the NZ Masters National Championships",
-      "date": "September 2026",
-      "category": "Results",
-      "excerpt": "Coach Alfred Wong led the way with three national titles, with Mitch Hejl and Catherine Nguyen also winning gold and head coach Cici Xie reaching a final.",
-      "body": [
-        "BAPN players and coaches came home from the NZ Masters National Championships 2026 with a haul of titles — a proud moment for the whole academy.",
-        "BAPN coach Alfred Wong led the way with three titles: Men's Singles 50+, Men's Doubles 40+ and Men's Doubles 45+. Winning in both singles and doubles across more than one age group at a national event is a remarkable achievement.",
-        "Mitch Hejl won the Women's Singles 55+ title, and Catherine Nguyen won the Division 2 Mixed Doubles. BAPN head coach Cici Xie reached the final of the Women's Doubles 35+.",
-        "Ann Lee, Anna Ritchie and Slava Sirotov also represented BAPN at the championships, and every one of them did the academy proud.",
-        "The results show that at BAPN, badminton isn't just for juniors. Adult players train with the same structure and high standards — and it shows when it counts."
-      ],
-      "photo": "p21"
-    },
-    {
-      "slug": "otago-u17-championships-2026",
-      "title": "Elsa and Rohan dominate the 2026 Otago U17 Championships",
-      "date": "September 2026",
-      "category": "Results",
-      "excerpt": "Two BAPN juniors finished on the podium in every event they entered — two titles for Elsa, a title and a third for Rohan, and silver together in the mixed.",
-      "body": [
-        "BAPN juniors Elsa Meng and Rohan Gala had an outstanding weekend at the 2026 Otago U17 Championships, finishing on the podium in every event they entered.",
-        "Elsa won both the Girls' Singles and the Girls' Doubles. Rohan won the Boys' Doubles and took third place in the Boys' Singles. The pair also teamed up in the Mixed Doubles and finished second.",
-        "Results like these come from hours of work on court, and both players have earned every one of them. To celebrate, BAPN's retail partner My Badminton Shop gave Elsa and Rohan each a gift to mark their success.",
-        "Congratulations, Elsa and Rohan!"
-      ],
-      "photo": "otago-u17-2026"
-    },
-    {
-      "slug": "rangi-ruru-south-island-gold",
-      "title": "Rangi Ruru takes gold at the South Island Secondary Schools Championships",
-      "date": "June 2026",
-      "category": "Schools",
-      "excerpt": "With weekly coaching and tournament support from BAPN, Rangi Ruru's team won back-to-back gold.",
-      "body": [
-        "BAPN is proud to be the coaching partner of Rangi Ruru Girls' High School's badminton programme, and the partnership has already paid off.",
-        "With weekly coaching and tournament support from BAPN, Rangi Ruru's team won back-to-back gold at the South Island Secondary Schools Championships. It was a great result for the players and their school, and a reminder of how much school badminton can grow with the right support.",
-        "BAPN is committed to giving back to the community and helping grow the sport in Canterbury schools, and we look forward to seeing Rangi Ruru go even further."
-      ],
-      "photo": "rangi-ruru-gold"
-    },
-    {
-      "slug": "juniors-national-pathway-2026",
-      "title": "BAPN juniors step onto the national pathway",
-      "date": "February 2026",
-      "category": "Pathway",
-      "excerpt": "Marco Sun and Katrina Huang selected for the Badminton New Zealand U15 Development Squad, and Ray Gao invited to the U15 National Camp.",
-      "body": [
-        "Three BAPN juniors have been recognised at national level this year.",
-        "Marco Sun and Katrina Huang were selected for the 2026 Badminton New Zealand U15 Development Squad. The squad brings together young players from across the country who show the skill, work ethic and potential to go further in the sport.",
-        "Ray Gao was invited to the 2026 U15 National Camp after a strong 2025 season, which included a Top 8 finish in Division 1 at the AIMS Games, one of the country's biggest intermediate-age sporting events.",
-        "This is exactly what BAPN's development pathway is built for: strong foundations first, then the support to take the next step when a player is ready. Congratulations, Marco, Katrina and Ray!"
-      ],
-      "photo": "p13"
-    }
-  ],
   "partners": [
     {
       "slug": "my-badminton-shop",
@@ -594,6 +648,42 @@
       "full": [
         "At BAPN, it’s not just about hitting the shuttle. Professionally tailored strength work and post-training stretching help the kids perform better and stay injury-free. Katrina loves training alongside her friends, and it’s an experience she’ll carry for life."
       ]
+    }
+  ],
+  "terms": [
+    {
+      "key": "t1",
+      "name": "Term 1",
+      "dates": "1 February – 9 April 2027"
+    },
+    {
+      "key": "t2",
+      "name": "Term 2",
+      "dates": "27 April – 2 July 2027"
+    },
+    {
+      "key": "t3",
+      "name": "Term 3",
+      "dates": "19 July – 24 September 2027"
+    },
+    {
+      "key": "t4",
+      "name": "Term 4",
+      "dates": "11 October – 17 December 2027"
+    }
+  ],
+  "camps": [
+    {
+      "dates": "5–9 January 2027",
+      "groups": "JT1 and JT2"
+    },
+    {
+      "dates": "11–15 January 2027",
+      "groups": "JT1 and JT2"
+    },
+    {
+      "dates": "18–22 January 2027",
+      "groups": "JT3 and JT4"
     }
   ]
 }
