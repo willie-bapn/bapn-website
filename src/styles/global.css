@@ -1,32 +1,35 @@
 @import 'tailwindcss';
 
 /* ---------------------------------------------------------------
-   BAPN design tokens — from the logo.
-   Navy #2e3192 · Red #c1272d · Black type.
-   "ink" is the navy family (dark surfaces and text), "volt" is the
-   red accent (buttons, highlights), "shuttle" is the paper.
+   BAPN design tokens.
+   Court blue #0c2c72 · Logo red #c1272d.
+   "ink" is the blue family (dark surfaces, text, borders), all on one
+   hue so nothing drifts towards purple. "court" is the deep blue of
+   every dark surface; "navy" is the brighter blue for small accents
+   (links, labels, selected states). "volt" is the red (buttons,
+   highlights), "shuttle" is the paper.
    --------------------------------------------------------------- */
 @theme {
-  --color-ink-950: #0a0c26;
-  --color-ink-900: #121542;
-  --color-ink-800: #1b1f5e;
-  --color-ink-700: #262b74;
-  --color-ink-600: #3c4075;
-  --color-ink-500: #5b5f93;
-  --color-ink-400: #8386b1;
-  --color-ink-300: #abadcf;
-  --color-ink-200: #d2d3e8;
-  --color-ink-100: #e9eaf5;
+  --color-ink-950: #071a47;
+  --color-ink-900: #0c2c72;
+  --color-ink-800: #133a8c;
+  --color-ink-700: #23499b;
+  --color-ink-600: #44567f;
+  --color-ink-500: #566892;
+  --color-ink-400: #7081a9;
+  --color-ink-300: #adb8d3;
+  --color-ink-200: #d3daea;
+  --color-ink-100: #e8ecf5;
 
-  --color-navy: #2e3192;
-  /* The homepage's blue: darker than the logo navy, and a truer blue. */
   --color-court: #0c2c72;
+  --color-navy: #1746a8;
 
-  --color-shuttle-50: #fafaff;
-  --color-shuttle-100: #f2f3fa;
-  --color-shuttle-200: #e3e5f0;
+  --color-shuttle-50: #f8faff;
+  --color-shuttle-100: #eff3fb;
+  --color-shuttle-200: #e0e6f2;
 
-  --color-volt-300: #ff5d64;
+  /* 300 is the red used for small text on the blue, so it is lifted for contrast. */
+  --color-volt-300: #ff7a80;
   --color-volt-400: #e63946;
   --color-volt-500: #c1272d;
   --color-volt-600: #a31f25;
@@ -82,8 +85,8 @@
   /* Diagonal court-line texture behind dark sections */
   .court-lines {
     background-image:
-      linear-gradient(115deg, transparent 49.6%, rgba(230, 57, 70, 0.14) 49.6%, rgba(230, 57, 70, 0.14) 50.4%, transparent 50.4%),
-      linear-gradient(65deg, transparent 49.6%, rgba(255, 255, 255, 0.06) 49.6%, rgba(255, 255, 255, 0.06) 50.4%, transparent 50.4%);
+      linear-gradient(115deg, transparent 49.6%, rgba(255, 255, 255, 0.08) 49.6%, rgba(255, 255, 255, 0.08) 50.4%, transparent 50.4%),
+      linear-gradient(65deg, transparent 49.6%, rgba(255, 255, 255, 0.05) 49.6%, rgba(255, 255, 255, 0.05) 50.4%, transparent 50.4%);
     background-size: 220px 220px, 340px 340px;
   }
 
@@ -111,7 +114,7 @@
   .btn-dark {
     display: inline-block;
     border-radius: 0.5rem;
-    background: var(--color-navy);
+    background: var(--color-court);
     padding: 0.8rem 1.5rem;
     font-size: 0.875rem;
     font-weight: 700;
@@ -119,7 +122,7 @@
     transition: background-color 0.15s ease;
   }
   .btn-dark:hover {
-    background: var(--color-ink-800);
+    background: var(--color-navy);
   }
 
   .btn-white {

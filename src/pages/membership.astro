@@ -143,7 +143,7 @@ const faqs = [
                 <span class:list={['text-4xl font-black tracking-tight', plan.featured ? 'text-volt-300' : 'text-ink-900']}>
                   {plan.price}
                 </span>
-                <span class="text-sm text-ink-400">{plan.cadence}</span>
+                <span class:list={['text-sm', plan.featured ? 'text-ink-300' : 'text-ink-500']}>{plan.cadence}</span>
               </p>
               <p class:list={['mt-1 text-sm', plan.featured ? 'text-ink-300' : 'text-ink-500']}>{plan.alt}</p>
               <ul class:list={['mt-6 flex-1 space-y-2.5 border-t pt-6 text-sm', plan.featured ? 'border-ink-700' : 'border-ink-100']}>
