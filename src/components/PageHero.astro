@@ -9,9 +9,11 @@ interface Props {
   /** Optional background photo, shown dimmed behind the text. */
   photo?: ImageMetadata;
   photoAlt?: string;
+  /** Show the photo clearly beside the title (below it on a phone), not dimmed behind it. */
+  photoBeside?: boolean;
 }
 
-const { eyebrow, title, lead, photo, photoAlt = '' } = Astro.props;
+const { eyebrow, title, lead, photo, photoAlt = '', photoBeside = false } = Astro.props;
 ---
 
 <section class="court-lines relative overflow-hidden bg-ink-900">
@@ -21,16 +23,49 @@ const { eyebrow, title, lead, photo, photoAlt = '' } = Astro.props;
         src={photo}
         alt={photoAlt}
         width={1600}
-        class="absolute inset-0 h-full w-full object-cover opacity-25"
+        class:list={[photoBeside ? 'hero-beside' : 'absolute inset-0 h-full w-full object-cover opacity-25']}
         loading="eager"
       />
     )
   }
-  <div class="container-x relative py-14 md:py-24">
+  <div class:list={['container-x relative py-14 md:py-24', photoBeside && 'hero-beside-text']}>
     <p class="eyebrow text-volt-300">{eyebrow}</p>
-    <h1 class="mt-4 max-w-3xl text-balance text-h1 font-black leading-[1.05] tracking-tight text-white">
+    <h1 class:list={['mt-4 text-balance text-h1 font-black leading-[1.05] tracking-tight text-white', photoBeside ? 'max-w-3xl lg:max-w-xl' : 'max-w-3xl']}>
       {title}
     </h1>
-    {lead && <p class="mt-5 max-w-2xl text-lg leading-relaxed text-ink-200">{lead}</p>}
+    {lead && <p class:list={['mt-5 text-lg leading-relaxed text-ink-200', photoBeside ? 'max-w-2xl lg:max-w-lg' : 'max-w-2xl']}>{lead}</p>}
   </div>
 </section>
+
+<style is:global>
+  /* Phone and tablet: the photo sits under the text and fades up into the blue. */
+  .hero-beside {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 19rem;
+    width: 100%;
+    object-fit: cover;
+    object-position: 60% 80%;
+    opacity: 0.7;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 15%, rgba(0, 0, 0, 0.3) 48%, #000 66%);
+    mask-image: linear-gradient(to bottom, transparent 15%, rgba(0, 0, 0, 0.3) 48%, #000 66%);
+  }
+  .hero-beside-text {
+    padding-bottom: 9.5rem;
+  }
+  /* Computer: the photo takes the right-hand side and fades into the blue. */
+  @media (min-width: 1024px) {
+    .hero-beside {
+      inset: 0 0 0 auto;
+      height: 100%;
+      width: min(56%, 54rem);
+      object-position: 50% 80%;
+      opacity: 0.8;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 40%);
+      mask-image: linear-gradient(to right, transparent, #000 40%);
+    }
+    .hero-beside-text {
+      padding-bottom: 6rem;
+    }
+  }
+</style>

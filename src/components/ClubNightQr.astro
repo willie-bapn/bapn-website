@@ -1,0 +1,36 @@
+---
+// How to sign up for Club Night: BAPN's main WeChat code. Phones can't scan
+// their own screen, so the ID can be copied and searched for in WeChat too.
+import { Image } from 'astro:assets';
+import qr from '../assets/brand/wechat-qr.png';
+import { site } from '../data/site';
+---
+
+<div class="rounded-2xl border border-ink-100 bg-white p-6 text-center text-ink-900">
+  <p class="text-lg font-black tracking-tight">Sign up via WeChat</p>
+  <Image
+    src={qr}
+    alt="BAPN's WeChat QR code"
+    width={640}
+    class="mx-auto mt-4 h-auto w-56 rounded-xl border border-ink-100"
+  />
+  <p class="mx-auto mt-4 max-w-xs text-sm text-ink-600">
+    Scan the code, or search WeChat for <strong class="text-ink-900">{site.wechatId}</strong>. Then message us to
+    put your name down.
+  </p>
+  <button type="button" class="btn-dark mt-4" data-club-copy={site.wechatId}>Copy WeChat ID</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-club-copy]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      const id = b.dataset.clubCopy ?? '';
+      try {
+        await navigator.clipboard.writeText(id);
+        b.textContent = 'Copied';
+      } catch {
+        b.textContent = id;
+      }
+    }),
+  );
+</script>

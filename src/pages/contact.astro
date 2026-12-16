@@ -52,10 +52,13 @@ const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(site.venue.ma
             </label>
             <label class="block">
               <span class="text-sm font-semibold text-ink-900">What's this about?</span>
-              <select name="topic" id="topic" class="field">
-                <option value="Joining the academy" data-key="joining">Joining the academy</option>
+              <select required name="topic" id="topic" class="field">
+                <option value="" disabled selected>Choose one…</option>
+                <option value="Junior training" data-key="juniors">Junior training</option>
+                <option value="Adult training" data-key="adults">Adult training</option>
                 <option value="Private coaching" data-key="private">Private coaching</option>
                 <option value="Holiday camps" data-key="camps">Holiday camps</option>
+                <option value="Club Night" data-key="club-night">Club Night</option>
                 <option value="Membership" data-key="membership">Membership</option>
                 <option value="School coaching" data-key="schools">School coaching</option>
                 <option value="Partnership / sponsorship" data-key="partnership">Partnership / sponsorship</option>

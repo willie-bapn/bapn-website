@@ -4,7 +4,8 @@
 // Without JavaScript every step shows as one long form and still submits.
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { memberships, programs, site, trialNote } from '../data/site';
+import { camps, memberships, programs, site, trialNote } from '../data/site';
+import { nextSteps, trialSteps } from '../data/next-steps';
 import { policyMeta, sections } from '../data/policies';
 import heroPhoto from '../assets/photos/coach-junior.jpg';
 
@@ -15,10 +16,9 @@ const unsure = 'Not sure – need coaching advice';
 
 const types = [
   { value: 'Junior Development', key: 'junior', hint: 'From age 7 · four groups' },
-  { value: 'Adult Badminton', key: 'adult', hint: 'Social, club and rep squads' },
+  { value: 'Adult Badminton', key: 'adult', hint: 'Performance and development groups' },
   { value: 'Private Coaching', key: 'private', hint: 'One to one, from $50' },
   { value: 'Holiday Camp', key: 'camp', hint: 'Ages 7+ · school holidays' },
-  { value: 'Saturday Social Club', key: 'social', hint: 'Open play, Saturday nights' },
 ];
 const experience = [
   'New to badminton',
@@ -28,6 +28,7 @@ const experience = [
 ];
 const allGroups = [...juniors, ...adults].map(groupLabel);
 const extraPlayers = [2, 3, 4];
+const campWeeks = camps.flatMap((c) => c.dates.map((d) => ({ camp: c.name, groups: c.groups, dates: d })));
 const campDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 ---
 
@@ -38,7 +39,7 @@ const campDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
   <PageHero
     eyebrow="Sign up"
     title="Tell us who's playing and we'll do the rest"
-    lead="Three short steps. Nothing is charged now — our coaches reply by email with your group and how to pay."
+    lead="Three short steps. Nothing is charged now — our coaches reply by email with your group and what to do next."
     photo={heroPhoto}
     photoAlt="A BAPN coach helping a young junior with their racket grip"
   />
@@ -92,6 +93,10 @@ const campDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
                 ))
               }
             </div>
+            <p class="mt-3 text-sm text-ink-600">
+              Looking for Club Night?
+              <a href="/programmes#club-night" class="font-semibold text-navy underline">Sign up via WeChat</a>
+            </p>
 
             <label class="mt-5 block" data-if="junior">
               <span class="su-field-label">Junior group</span>
@@ -120,6 +125,26 @@ const campDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
             </label>
 
             <div class="mt-5" data-if="camp">
+              {
+                campWeeks.length > 0 && (
+                  <fieldset class="mb-5">
+                    <legend class="su-field-label">
+                      Which camp? <span class="font-normal text-ink-400">(choose one or more)</span>
+                    </legend>
+                    <div class="mt-2 grid gap-2">
+                      {campWeeks.map((w) => (
+                        <label class="su-choice">
+                          <input type="checkbox" name="camp_weeks[]" value={`${w.camp} (${w.groups}), ${w.dates}`} />
+                          <span>
+                            <span class="block font-bold text-ink-900">{w.dates}</span>
+                            <span class="block text-xs text-ink-500">{w.camp} · {w.groups}</span>
+                          </span>
+                        </label>
+                      ))}
+                    </div>
+                  </fieldset>
+                )
+              }
               <label class="block">
                 <span class="su-field-label">Camp option</span>
                 <select required name="camp_option" class="field">
@@ -318,7 +343,7 @@ const campDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
               <button type="button" class="btn-ghost" data-back>Back</button>
               <button type="submit" class="btn-primary su-next">Submit</button>
             </div>
-            <p class="mt-3 text-xs text-ink-400">Nothing is charged now.</p>
+            <p class="mt-4 text-center text-lg font-black text-ink-900">Nothing is charged now.</p>
           </fieldset>
         </form>
       </div>
@@ -326,14 +351,10 @@ const campDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
       <aside class="lg:col-span-5">
         <div class="rounded-2xl border border-ink-100 bg-white p-6 md:p-8 lg:sticky lg:top-28">
           <h2 class="eyebrow text-ink-400">What happens next</h2>
-          <ol class="mt-4 space-y-4 text-sm text-ink-600">
-            {
-              [
-                ['Our coaches review it', 'They check availability and the best group for the player.'],
-                ['You get an email', 'Usually within two working days: your group, term dates and how to pay.'],
-                ['Pay before the first session', 'Your place is confirmed once the term fee is paid.'],
-                ['Turn up and play', 'Court shoes, water bottle, racket if you have one.'],
-              ].map(([t, b], i) => (
+          {
+            [nextSteps, trialSteps].map((steps, n) => (
+              <ol class="mt-4 space-y-4 text-sm text-ink-600" data-next-steps={n === 1 ? 'trial' : 'standard'} hidden={n === 1}>
+                {steps.map(([t, b], i) => (
                 <li class="flex gap-3">
                   <span class="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-navy text-xs font-black text-white">{i + 1}</span>
                   <span>
@@ -341,9 +362,10 @@ const campDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
                     <span class="mt-0.5 block">{b}</span>
                   </span>
                 </li>
-              ))
-            }
-          </ol>
+                ))}
+              </ol>
+            ))
+          }
           <p class="mt-6 border-t border-ink-100 pt-4 text-sm text-ink-500">
             Rather talk to someone? Email <a href={`mailto:${site.email}`} class="font-semibold text-navy underline">{site.email}</a>.
           </p>
@@ -583,6 +605,8 @@ const campDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 </style>
 
 <script>
+  import { trialFlag } from '../data/next-steps';
+
   const form = document.getElementById('signup-form') as HTMLFormElement | null;
   if (form) {
     const $ = <T extends HTMLElement>(sel: string, root: ParentNode = form) => root.querySelector<T>(sel);
@@ -619,6 +643,13 @@ const campDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
     const trialNote = $('[data-trial-note]')!;
     const contactTitle = $('[data-contact-title]')!;
 
+    // A free trial has its own "What happens next", with nothing about paying.
+    const wantsTrial = () => trialBox.checked && !trialBox.disabled;
+    const showNextSteps = () => {
+      for (const list of document.querySelectorAll<HTMLElement>('[data-next-steps]'))
+        list.hidden = (list.dataset.nextSteps === 'trial') !== wantsTrial();
+    };
+
     // Show the questions that apply, and switch off the ones that don't so
     // they are neither required nor sent.
     const sync = () => {
@@ -633,6 +664,7 @@ const campDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
       if (noTrial) trialBox.checked = false;
       trialNote.classList.toggle('hidden', !noTrial);
       contactTitle.textContent = juniorMode() ? "Parent or guardian's details" : 'Contact details';
+      showNextSteps();
     };
 
     // ---- Steps
@@ -648,6 +680,15 @@ const campDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
       for (const f of $$<Field>('input, select, textarea', steps[i])) {
         if (!f.disabled && !f.checkValidity()) {
           f.reportValidity();
+          return false;
+        }
+      }
+      if (i === 0 && rules.camp()) {
+        const weeks = $$<HTMLInputElement>('input[name="camp_weeks[]"]');
+        if (weeks.length && !weeks.some((w) => w.checked)) {
+          weeks[0].setCustomValidity('Please choose a camp week.');
+          weeks[0].reportValidity();
+          weeks[0].setCustomValidity('');
           return false;
         }
       }
@@ -705,8 +746,12 @@ const campDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
         ['Programme', radio('programme')?.value ?? ''],
         ['Group', groupSelect()?.value ?? ''],
         ['Coaching for', val('private_for')],
+        [
+          'Camp week',
+          $$<HTMLInputElement>('input[name="camp_weeks[]"]:checked').filter((w) => !w.disabled).map((w) => w.value).join('; '),
+        ],
         ['Camp', val('camp_option') + (days.length ? ` (${days.join(', ')})` : '')],
-        ['Free trial', trialBox.checked && !trialBox.disabled ? 'Yes, a free trial session first' : ''],
+        ['Free trial', wantsTrial() ? 'Yes, a free trial session first' : ''],
         ['Membership', radio('membership')?.value ?? ''],
         ['Player', val('player')],
         ['Date of birth', niceDate(val('date_of_birth'))],
@@ -774,6 +819,12 @@ const campDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
         e.preventDefault();
         agreeError.classList.remove('hidden');
         agreeError.scrollIntoView({ block: 'center' });
+        return;
+      }
+      try {
+        sessionStorage.setItem(trialFlag, wantsTrial() ? '1' : '');
+      } catch {
+        // Storage is switched off: the next page shows the standard steps.
       }
     });
 
@@ -795,7 +846,6 @@ const campDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
         pick(group.parentElement.name === 'junior_group' ? 'junior' : 'adult');
         group.parentElement.value = group.value;
       } else if (slug === 'holiday-camp') pick('camp');
-      else if (slug === 'social-club') pick('social');
       else if (slug === 'private') pick('private');
     }
     const membership = q.get('membership');
@@ -808,6 +858,7 @@ const campDays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
     form.addEventListener('change', sync);
     sync();
     if (q.get('trial') && !bySelection()) trialBox.checked = true;
+    showNextSteps();
     refreshAdd();
     show(0, false);
   }

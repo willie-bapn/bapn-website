@@ -74,7 +74,7 @@
       "creds": [
         "BWF Level 1",
         "Shuttle Time",
-        "Previous Head Coach, Badminton Canterbury"
+        "Previous Coach, Badminton Canterbury"
       ],
       "years": "9 years coaching",
       "bio": "Chinese National Level 1 athlete with 9 years of coaching. Builds resilience, confidence and a strong work ethic alongside the badminton.",
@@ -172,6 +172,93 @@
   ],
   "programs": [
     {
+      "slug": "junior-tier-1",
+      "name": "JT1 Elite",
+      "group": "junior",
+      "audience": "High-level juniors with competitive potential",
+      "summary": "Advanced technique, tactics, match preparation, competitive performance and long-term development.",
+      "price": "$575",
+      "basis": "per term",
+      "capacity": 24,
+      "entry": "selection",
+      "note": "By selection. School terms, two sessions a week.",
+      "code": "JT1",
+      "level": "Elite",
+      "sessions": [
+        {
+          "terms": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "days": [
+            "Tue",
+            "Thu"
+          ],
+          "time": "4:00–6:00pm"
+        }
+      ]
+    },
+    {
+      "slug": "junior-tier-2",
+      "name": "JT2 Advanced",
+      "group": "junior",
+      "audience": "Players with a solid technical base, ready for harder training",
+      "summary": "Shot quality, rally consistency, advanced footwork, tactical awareness and competitive play.",
+      "price": "$575",
+      "basis": "per term",
+      "capacity": 24,
+      "entry": "open",
+      "note": "School terms. Two sessions a week.",
+      "code": "JT2",
+      "level": "Advanced",
+      "sessions": [
+        {
+          "terms": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "days": [
+            "Mon",
+            "Wed"
+          ],
+          "time": "5:30–7:00pm"
+        }
+      ]
+    },
+    {
+      "slug": "junior-tier-3",
+      "name": "JT3 Intermediate",
+      "group": "junior",
+      "audience": "Players with the fundamentals in place",
+      "summary": "Stroke technique, footwork patterns, consistency, court positioning and using skills in rallies.",
+      "price": "$575",
+      "basis": "per term",
+      "capacity": 24,
+      "entry": "open",
+      "note": "School terms. Two sessions a week.",
+      "code": "JT3",
+      "level": "Intermediate",
+      "sessions": [
+        {
+          "terms": [
+            "t1",
+            "t2",
+            "t3",
+            "t4"
+          ],
+          "days": [
+            "Mon",
+            "Wed"
+          ],
+          "time": "4:00–5:30pm"
+        }
+      ]
+    },
+    {
       "slug": "junior-tier-4",
       "name": "JT4 Foundation",
       "group": "junior",
@@ -209,95 +296,8 @@
       ]
     },
     {
-      "slug": "junior-tier-3",
-      "name": "JT3 Intermediate",
-      "group": "junior",
-      "audience": "Players with the fundamentals in place",
-      "summary": "Stroke technique, footwork patterns, consistency, court positioning and using skills in rallies.",
-      "price": "$575",
-      "basis": "per term",
-      "capacity": 24,
-      "entry": "open",
-      "note": "School terms. Two sessions a week.",
-      "code": "JT3",
-      "level": "Intermediate",
-      "sessions": [
-        {
-          "terms": [
-            "t1",
-            "t2",
-            "t3",
-            "t4"
-          ],
-          "days": [
-            "Mon",
-            "Wed"
-          ],
-          "time": "4:00–5:30pm"
-        }
-      ]
-    },
-    {
-      "slug": "junior-tier-2",
-      "name": "JT2 Advanced",
-      "group": "junior",
-      "audience": "Players with a solid technical base, ready for harder training",
-      "summary": "Shot quality, rally consistency, advanced footwork, tactical awareness and competitive play.",
-      "price": "$575",
-      "basis": "per term",
-      "capacity": 24,
-      "entry": "open",
-      "note": "School terms. Two sessions a week.",
-      "code": "JT2",
-      "level": "Advanced",
-      "sessions": [
-        {
-          "terms": [
-            "t1",
-            "t2",
-            "t3",
-            "t4"
-          ],
-          "days": [
-            "Mon",
-            "Wed"
-          ],
-          "time": "5:30–7:00pm"
-        }
-      ]
-    },
-    {
-      "slug": "junior-tier-1",
-      "name": "JT1 Elite",
-      "group": "junior",
-      "audience": "High-level juniors with competitive potential",
-      "summary": "Advanced technique, tactics, match preparation, competitive performance and long-term development.",
-      "price": "$575",
-      "basis": "per term",
-      "capacity": 24,
-      "entry": "selection",
-      "note": "By selection. School terms, two sessions a week.",
-      "code": "JT1",
-      "level": "Elite",
-      "sessions": [
-        {
-          "terms": [
-            "t1",
-            "t2",
-            "t3",
-            "t4"
-          ],
-          "days": [
-            "Tue",
-            "Thu"
-          ],
-          "time": "4:00–6:00pm"
-        }
-      ]
-    },
-    {
       "slug": "adult-tier-1",
-      "name": "AT1 Advanced Rep",
+      "name": "AT1 Performance",
       "group": "adult",
       "audience": "Experienced players wanting stronger technique, tactics and competitive performance",
       "summary": "Squad training for competitive adults: tactics, conditioning and tournament preparation.",
@@ -307,7 +307,7 @@
       "entry": "selection",
       "note": "By selection. School terms, one session a week.",
       "code": "AT1",
-      "level": "Advanced Rep",
+      "level": "Performance",
       "sessions": [
         {
           "terms": [
@@ -325,7 +325,7 @@
     },
     {
       "slug": "adult-tier-2",
-      "name": "AT2 Social / Club",
+      "name": "AT2 Development",
       "group": "adult",
       "audience": "Adults wanting better skills, consistency, court movement and enjoyment",
       "summary": "Coached training for adults who want to improve: technique, movement and match play.",
@@ -335,7 +335,7 @@
       "entry": "open",
       "note": "School terms. One session a week; the night changes each term. UCanBC members $230 a term.",
       "code": "AT2",
-      "level": "Social / Club",
+      "level": "Development",
       "sessions": [
         {
           "terms": [
@@ -382,7 +382,7 @@
       "audience": "Ages 7+ · all levels",
       "summary": "A full week of coaching, games and tournament play. One sign-up covers every day.",
       "price": "$345",
-      "basis": "per camp",
+      "basis": "per week",
       "capacity": 35,
       "entry": "open",
       "note": "School holidays. Enrolments close the Monday before.",
@@ -406,12 +406,13 @@
       ]
     },
     {
-      "slug": "social-club",
-      "name": "Saturday Social Club",
+      "slug": "club-night",
+      "name": "Club Night",
       "group": "social",
       "audience": "Adults and families · all levels",
-      "summary": "Open play every Saturday night. Turn up, pay on the night, get a game.",
-      "price": "$10",
+      "summary": "Sign up via WeChat, turn up, pay on the night, then play.",
+      "price": "$15",
+      "memberPrice": "$10",
       "basis": "per session",
       "capacity": 50,
       "entry": "open",
@@ -674,16 +675,19 @@
   ],
   "camps": [
     {
-      "dates": "5–9 January 2027",
-      "groups": "JT1 and JT2"
+      "name": "Camp A",
+      "groups": "JT1 and JT2",
+      "dates": [
+        "4–8 January 2027",
+        "11–15 January 2027"
+      ]
     },
     {
-      "dates": "11–15 January 2027",
-      "groups": "JT1 and JT2"
-    },
-    {
-      "dates": "18–22 January 2027",
-      "groups": "JT3 and JT4"
+      "name": "Camp B",
+      "groups": "JT3 and JT4",
+      "dates": [
+        "18–22 January 2027"
+      ]
     }
   ]
 }

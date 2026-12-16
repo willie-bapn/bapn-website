@@ -4,17 +4,19 @@
 // plain stacked layout without JavaScript or with reduced motion.
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import ClubNightQr from './ClubNightQr.astro';
 import PartnerLogo from './PartnerLogo.astro';
-import { cta, partners, site, testimonials, trial, trialNote } from '../data/site';
+import { cta, partners, programs, site, testimonials, trial, trialNote } from '../data/site';
 import { getNews, slugOf } from '../data/news';
-import coachPhoto from '../assets/photos/coach-junior.jpg';
+import juniorsPhoto from '../assets/photos/juniors-talk.jpg';
 import overheadPhoto from '../assets/photos/hero-junior-overhead.jpg';
-import adultsPhoto from '../assets/photos/adults-training.jpg';
-import privatePhoto from '../assets/photos/coach-footwork.jpg';
+import adultsPhoto from '../assets/photos/adults-serve.jpg';
+import privatePhoto from '../assets/photos/one-to-one.jpg';
 import campPhoto from '../assets/photos/camp-group.jpg';
 import aboutPhoto from '../assets/photos/action-doubles.jpg';
-import schoolsPhoto from '../assets/photos/rangi-ruru-gold.jpg';
+import schoolsPhoto from '../assets/photos/rangi-ruru-team.jpg';
 
+const club = programs.find((p) => p.group === 'social')!;
 const heroPhoto = overheadPhoto;
 const heroAlt = 'A BAPN junior looking up to play an overhead shot';
 
@@ -96,7 +98,6 @@ const strengths = [
   <!-- 1. Programmes -->
   <section id="programmes" class="hp-band bg-white">
     <div class="container-x">
-      <p class="hp-num text-volt-500" data-reveal>01</p>
       <h2 class="hp-title text-court" data-reveal>Find your<br />programme</h2>
       <div class="mt-10 grid gap-5 md:grid-cols-2">
         {
@@ -105,23 +106,26 @@ const strengths = [
               title: 'Juniors',
               line: 'From age 7. Four groups, from Foundation to Elite.',
               href: '/programmes#juniors',
-              pos: '46% center',
-              photo: coachPhoto,
-              alt: 'A BAPN coach helping a young junior with their racket grip',
+              photo: juniorsPhoto,
+              width: 1200,
+              height: 1440,
+              alt: 'Juniors listening to a talk beside the BAPN banner',
               side: 'left',
             },
             {
               title: 'Adults',
-              line: 'Social and club training, and an advanced rep squad.',
+              line: 'Performance and development training for adults.',
               href: '/programmes#adults',
-              pos: '72% center',
+              pos: '67% center',
               photo: adultsPhoto,
-              alt: 'An adult player returning a shuttle during BAPN training',
+              width: 2048,
+              height: 1365,
+              alt: 'An adult player in a white BAPN team shirt during doubles training',
               side: 'right',
             },
           ].map((c) => (
             <a href={c.href} class="hp-card group" data-reveal={c.side}>
-              <Image src={c.photo} alt={c.alt} width={1000} height={1250} class="hp-card-img" style={c.pos ? `object-position:${c.pos}` : undefined} />
+              <Image src={c.photo} alt={c.alt} width={c.width ?? 1000} height={c.height ?? 1250} class="hp-card-img" style={c.pos ? `object-position:${c.pos}` : undefined} />
               <div class="hp-card-body">
                 <h3 class="text-4xl font-black uppercase tracking-tight md:text-5xl">{c.title}</h3>
                 <p class="mt-2 max-w-xs text-sm text-white/85">{c.line}</p>
@@ -146,7 +150,6 @@ const strengths = [
   <section class="hp-band bg-court text-white">
     <div class="container-x grid items-center gap-10 lg:grid-cols-2">
       <div>
-        <p class="hp-num text-volt-300" data-reveal>02</p>
         <h2 class="hp-title" data-reveal>One<br />to one</h2>
         <p class="mt-6 max-w-md text-lg text-white/85" data-reveal>
           Private training with a BAPN coach, for something specific or a tournament coming up.
@@ -157,10 +160,10 @@ const strengths = [
       <div class="hp-frame" data-reveal="right">
         <Image
           src={privatePhoto}
-          alt="A BAPN coach demonstrating footwork one to one with a junior player"
-          width={1200}
-          height={900}
-          class="h-full w-full object-cover object-[58%_center]"
+          alt="A BAPN coach in a white team shirt working one to one with an adult player"
+          width={2048}
+          height={1365}
+          class="h-full w-full object-cover"
         />
       </div>
     </div>
@@ -178,7 +181,6 @@ const strengths = [
         />
       </div>
       <div class="order-1 lg:order-2">
-        <p class="hp-num text-volt-500" data-reveal>03</p>
         <h2 class="hp-title text-court" data-reveal>Holiday<br />camps</h2>
         <p class="mt-6 max-w-md text-lg text-ink-600" data-reveal>
           Mon–Fri, 9am–3pm, ages 7+. Coaching, games and tournament play in the school holidays.
@@ -188,18 +190,36 @@ const strengths = [
     </div>
   </section>
 
+  <!-- Club Night -->
+  <section id="club-night" class="hp-band-short bg-shuttle-100">
+    <div class="container-x grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
+      <div>
+        <h2 class="hp-title-sm text-court" data-reveal>{club.name}</h2>
+        <p class="mt-4 max-w-md text-lg text-ink-800" data-reveal>
+          Every Saturday, {club.sessions[0].time}. {club.summary}
+        </p>
+        <p class="mt-3 text-lg text-ink-800" data-reveal>
+          <strong class="text-court">{club.price}</strong> {club.basis}, or
+          <strong class="text-court">{club.memberPrice}</strong> for members.
+        </p>
+        <a href="/programmes#club-night" class="btn-ghost mt-6" data-reveal>More about Club Night</a>
+      </div>
+      <div data-reveal="right">
+        <ClubNightQr />
+      </div>
+    </div>
+  </section>
+
   <!-- 4. About -->
   <section class="hp-band bg-court text-white">
     <div class="container-x">
-      <p class="hp-num text-volt-300" data-reveal>04</p>
       <h2 class="hp-title" data-reveal>Why<br />BAPN</h2>
       <div class="mt-10 grid gap-10 lg:grid-cols-2 lg:items-center">
         <ol class="grid gap-6 sm:grid-cols-2">
           {
             strengths.map(([title, body], i) => (
               <li data-reveal style={`--d:${i * 90}ms`}>
-                <span class="text-sm font-black tracking-widest text-volt-300">0{i + 1}</span>
-                <h3 class="mt-2 text-lg font-bold">{title}</h3>
+                <h3 class="text-lg font-bold">{title}</h3>
                 <p class="mt-1 text-sm leading-relaxed text-white/80">{body}</p>
               </li>
             ))
@@ -225,7 +245,6 @@ const strengths = [
   <!-- 5. News and Gallery -->
   <section class="hp-band bg-white">
     <div class="container-x">
-      <p class="hp-num text-volt-500" data-reveal>05</p>
       <h2 class="hp-title text-court" data-reveal>News<br />and gallery</h2>
     </div>
     <div class="hp-strip mt-10" data-reveal>
@@ -233,7 +252,16 @@ const strengths = [
         news.map((item) => (
           <a href={`/news/${slugOf(item)}`} class="hp-strip-card">
             {item.data.photo && (
-              <Image src={item.data.photo} alt="" width={800} height={600} class="aspect-4/3 w-full rounded-2xl object-cover object-top" />
+              <Image
+                src={item.data.photo}
+                alt=""
+                width={800}
+                height={600}
+                class:list={[
+                  'aspect-4/3 w-full rounded-2xl object-cover',
+                  item.data.photo.height > item.data.photo.width ? 'object-[center_55%]' : 'object-top',
+                ]}
+              />
             )}
             <p class="mt-3 text-xs font-bold uppercase tracking-widest text-volt-500">{item.data.category}</p>
             <h3 class="mt-1 text-lg font-bold leading-snug text-ink-900">{item.data.title}</h3>
@@ -264,7 +292,6 @@ const strengths = [
   <section class="hp-band bg-court text-white">
     <div class="container-x grid items-center gap-10 lg:grid-cols-2">
       <div>
-        <p class="hp-num text-volt-300" data-reveal>06</p>
         <h2 class="hp-title" data-reveal>At your<br />school</h2>
         <p class="mt-6 max-w-md text-lg text-white/85" data-reveal>
           Weekly coaching, term blocks and tournament prep on your courts. Rangi Ruru, coached by
@@ -275,10 +302,10 @@ const strengths = [
       <div class="hp-frame" data-reveal="right">
         <Image
           src={schoolsPhoto}
-          alt="The Rangi Ruru team with their gold medals and BAPN coach"
+          alt="The Rangi Ruru badminton team with their BAPN coach"
           width={1200}
           height={1200}
-          class="h-full w-full object-cover object-top"
+          class="h-full w-full object-cover"
         />
       </div>
     </div>
@@ -287,7 +314,6 @@ const strengths = [
   <!-- 7. Partners -->
   <section class="hp-band-short bg-white">
     <div class="container-x">
-      <p class="hp-num text-volt-500" data-reveal>07</p>
       <h2 class="hp-title-sm text-court" data-reveal>Our partners</h2>
       <div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4" data-reveal>
         {partners.map((p) => <PartnerLogo partner={p} />)}
@@ -299,7 +325,6 @@ const strengths = [
   <!-- 8. Contact -->
   <section class="hp-band bg-court text-white">
     <div class="container-x">
-      <p class="hp-num text-volt-300" data-reveal>08</p>
       <h2 class="hp-title" data-reveal>Ready to<br /><span class="hp-outline">get on court?</span></h2>
       <div class="mt-8 flex flex-wrap gap-3" data-reveal>
         <a href={cta.href} class="btn-primary">{cta.label}</a>
@@ -350,18 +375,13 @@ const strengths = [
     -webkit-text-stroke: 3px #fff;
     paint-order: stroke fill;
   }
-  .hp-num {
-    font-size: 0.85rem;
-    font-weight: 900;
-    letter-spacing: 0.2em;
-    margin-bottom: 0.75rem;
-  }
   .hp-band {
     padding-block: clamp(4rem, 12vh, 9rem);
     overflow: hidden;
   }
   .hp-band-short {
     padding-block: clamp(3rem, 8vh, 6rem);
+    overflow: hidden;
   }
   .hp-frame {
     aspect-ratio: 4 / 3;

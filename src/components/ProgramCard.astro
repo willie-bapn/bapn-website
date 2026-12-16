@@ -1,6 +1,6 @@
 ---
 import type { Program } from '../data/site';
-import { cta, daysLabel, termsLabel, trial } from '../data/site';
+import { cta, daysLabel, termsLabel, trainingName, trial } from '../data/site';
 
 interface Props {
   program: Program;
@@ -27,11 +27,11 @@ const num = number ? String(number).padStart(2, '0') : null;
     </div>
   </div>
 
-  <h3 class="mt-4 text-3xl font-black uppercase leading-[0.95] tracking-tight text-navy">
+  <h3 class:list={['mt-4 font-black uppercase leading-[1.05] tracking-tight text-navy', program.code ? 'text-xl' : 'text-3xl']}>
     {program.code ? (
       <>
-        {program.code}
-        <span class="mt-1 block text-xl text-ink-900">{program.level}</span>
+        {`${trainingName(program)} (${program.code})`}
+        <span class="mt-2 block text-ink-900">{program.level}</span>
       </>
     ) : (
       program.name

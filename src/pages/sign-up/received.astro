@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { nextSteps, trialSteps } from '../../data/next-steps';
 import { site } from '../../data/site';
 ---
 
@@ -13,13 +14,10 @@ import { site } from '../../data/site';
       <p class="mt-5 max-w-xl text-lg text-ink-200">
         This doesn't guarantee a place yet. Here's what happens next:
       </p>
-      <ol class="mt-6 max-w-xl space-y-4 text-ink-200">
-        {
-          [
-            ['Our coaches review it', 'They check availability and the most suitable group.'],
-            ['We email you', 'Usually within two working days, with your group, term dates and how to pay.'],
-            ['Pay before the first session', 'Your place is confirmed once the fee is paid.'],
-          ].map(([t, b], i) => (
+      {
+        [nextSteps, trialSteps].map((steps, n) => (
+          <ol class="mt-6 max-w-xl space-y-4 text-ink-200" data-next-steps={n === 1 ? 'trial' : 'standard'} hidden={n === 1}>
+            {steps.map(([t, b], i) => (
             <li class="flex gap-3">
               <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-volt-500 text-xs font-black text-white">{i + 1}</span>
               <span>
@@ -27,9 +25,10 @@ import { site } from '../../data/site';
                 <span class="mt-0.5 block text-sm">{b}</span>
               </span>
             </li>
-          ))
-        }
-      </ol>
+            ))}
+          </ol>
+        ))
+      }
       <p class="mt-6 max-w-xl text-sm text-ink-300">
         Nothing from us after two working days? Check your junk folder, then email
         <a href={`mailto:${site.email}`} class="font-semibold text-white underline">{site.email}</a>.
@@ -41,3 +40,16 @@ import { site } from '../../data/site';
     </div>
   </section>
 </Base>
+
+<script>
+  import { trialFlag } from '../../data/next-steps';
+
+  let trial = false;
+  try {
+    trial = sessionStorage.getItem(trialFlag) === '1';
+  } catch {
+    // Storage is switched off: keep the standard steps.
+  }
+  for (const list of document.querySelectorAll<HTMLElement>('[data-next-steps]'))
+    list.hidden = (list.dataset.nextSteps === 'trial') !== trial;
+</script>

@@ -37,6 +37,8 @@ export type Program = {
   /** When it runs. One entry if every term is the same, more if the day or time changes. */
   sessions: Session[];
   price: string;
+  /** Set when members pay less per session, as at Club Night. */
+  memberPrice?: string;
   basis: string;
   capacity: number;
   entry: 'open' | 'selection';
@@ -113,7 +115,7 @@ export const stats: Stat[] = content.stats;
 export const coaches: Coach[] = content.coaches as Coach[];
 export const programs: Program[] = content.programs as Program[];
 export const terms: Term[] = content.terms as Term[];
-export const camps: { dates: string; groups: string }[] = content.camps;
+export const camps: { name: string; groups: string; dates: string[] }[] = content.camps;
 export const memberships: Memberships = content.memberships;
 export const testimonials: Testimonial[] = content.testimonials;
 export const partners: Partner[] = content.partners as Partner[];
@@ -123,6 +125,10 @@ export const schools: {
   offers: { title: string; body: string }[];
   schools: { name: string; note: string }[];
 } = content.schools;
+
+/** "Junior Training 1" for JT1, "Adult Training 2" for AT2. */
+export const trainingName = (p: Program) =>
+  p.code ? `${p.group === 'adult' ? 'Adult' : 'Junior'} Training ${p.code.slice(2)}` : p.name;
 
 /** "Mon–Fri" for a full week, otherwise "Mon & Wed". */
 export const daysLabel = (days: string[]) =>
@@ -161,6 +167,7 @@ export const nav: NavItem[] = [
       { label: 'Adults', href: '/programmes#adults' },
       { label: 'Private coaching', href: '/programmes#private' },
       { label: 'Holiday camps', href: '/programmes#camps' },
+      { label: 'Club Night', href: '/programmes#club-night' },
     ],
   },
   { label: 'Membership', href: '/membership' },

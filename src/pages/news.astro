@@ -32,7 +32,15 @@ const photoCount = albums.reduce((n, a) => n + a.data.photos.length, 0);
           >
             {item.data.photo && (
               <div class="aspect-16/9 overflow-hidden bg-ink-100">
-                <Image src={item.data.photo} alt="" width={900} class="h-full w-full object-cover object-top" />
+                <Image
+                  src={item.data.photo}
+                  alt=""
+                  width={900}
+                  class:list={[
+                    'h-full w-full object-cover',
+                    item.data.photo.height > item.data.photo.width ? 'object-[center_65%]' : 'object-top',
+                  ]}
+                />
               </div>
             )}
             <div class="flex flex-1 flex-col p-6">
