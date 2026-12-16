@@ -1,6 +1,6 @@
 ---
 import type { Program } from '../data/site';
-import { cta, daysLabel, termsLabel, trainingName, trial } from '../data/site';
+import { cta, daysLabel, memberships, termsLabel, trainingName, trial } from '../data/site';
 
 interface Props {
   program: Program;
@@ -12,6 +12,9 @@ const { program, number } = Astro.props;
 const selection = program.entry === 'selection';
 // Free trials are for the open junior and adult groups.
 const canTrial = !selection && (program.group === 'junior' || program.group === 'adult');
+// Member prices come from the Membership page's term fees, so the two pages always agree.
+const feeGroup = { junior: 'Juniors', adult: 'Adults' }[program.group as string];
+const memberFees = memberships.termFees.find((f) => f.group === feeGroup);
 const num = number ? String(number).padStart(2, '0') : null;
 ---
 
@@ -61,6 +64,24 @@ const num = number ? String(number).padStart(2, '0') : null;
       <dd class="mt-0.5 font-medium text-ink-900">
         <span class="text-lg font-black">{program.price}</span>
         <span class="text-xs">{program.basis}</span>
+        {
+          memberFees && (
+            <>
+              <a
+                href="/membership"
+                class="mt-2 block text-xs font-bold text-volt-500 underline underline-offset-[3px] hover:text-navy"
+              >
+                BAPN members
+              </a>
+              <span class="mt-0.5 block text-xs leading-snug">
+                <strong class="text-sm font-black text-navy">{memberFees.individual}</strong> individual
+              </span>
+              <span class="block text-xs leading-snug">
+                <strong class="text-sm font-black text-volt-500">{memberFees.family}</strong> family
+              </span>
+            </>
+          )
+        }
       </dd>
     </div>
   </dl>

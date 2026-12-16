@@ -165,8 +165,8 @@ export const nav: NavItem[] = [
     children: [
       { label: 'Juniors', href: '/programmes#juniors' },
       { label: 'Adults', href: '/programmes#adults' },
-      { label: 'Private coaching', href: '/programmes#private' },
-      { label: 'Holiday camps', href: '/programmes#camps' },
+      { label: 'Private Coaching', href: '/programmes#private' },
+      { label: 'Holiday Camps', href: '/programmes#camps' },
       { label: 'Club Night', href: '/programmes#club-night' },
     ],
   },
