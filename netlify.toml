@@ -5,14 +5,7 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# PROTOTYPE — belt and braces alongside robots.txt and the noindex meta tag.
-# Remove this header block at launch, or the real site stays invisible to search.
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-# The admin screen stays out of search results after launch too.
+# The admin screen stays out of search results.
 [[headers]]
   for = "/admin/*"
   [headers.values]

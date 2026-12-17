@@ -7,12 +7,16 @@ import { site } from '../data/site';
 interface Props {
   title: string;
   description?: string;
+  /** Keep a page out of search results (thank-you pages, 404). */
+  noindex?: boolean;
 }
 
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
 // Share image for WeChat, Facebook and message previews. It needs a full
-// address: Netlify supplies the deploy's own while building.
-const origin = process.env.DEPLOY_PRIME_URL || process.env.URL || 'https://bapn.co.nz';
+// address: bapn.co.nz on the live site, the preview's own on Netlify previews.
+const isPreview = !!process.env.CONTEXT && process.env.CONTEXT !== 'production';
+const origin = (isPreview && process.env.DEPLOY_PRIME_URL) || Astro.site!.origin;
 const shareImage = `${origin}/og.jpg`;
 const fullTitle =
   title === site.name ? `${site.name} — ${site.longName}, Christchurch` : `${title} | ${site.name}`;
@@ -27,8 +31,7 @@ const fullTitle =
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0c2c72" />
-    <!-- PRE-LAUNCH: keep the draft out of search results. Remove at go-live. -->
-    <meta name="robots" content="noindex, nofollow" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />

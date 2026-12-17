@@ -46,9 +46,9 @@ ever recreated on another Netlify account, that flag must be turned on again bef
 
 ## Before go-live
 
-- [ ] Remove `<meta name="robots" content="noindex">` in `src/layouts/Base.astro`
-- [ ] Delete `public/robots.txt` (or replace with an allow-all)
-- [ ] Remove the `X-Robots-Tag` header block from `netlify.toml`
+- [x] Remove the site-wide `noindex` in `src/layouts/Base.astro` (the thank-you pages and 404 keep theirs)
+- [x] Replace `public/robots.txt` with an allow-all
+- [x] Remove the site-wide `X-Robots-Tag` header block from `netlify.toml` (`/admin/*` keeps its own)
 - [x] Set form notifications to `info@bapn.co.nz` (done 2026-10-23 via API: form detection on, email hooks on both forms)
 - [ ] Add the domain in Netlify and the DNS records at the registrar (see Kiwi Cloud Homes' handover notes)
 - [ ] Replace the interim hero photo if BAPN supplies a new one

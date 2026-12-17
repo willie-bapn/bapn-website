@@ -1,13 +1,16 @@
 # yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
 #
 # BAPN admin: news articles and the photo gallery.
-# Saving here commits to GitHub, and Netlify rebuilds the site about a minute later.
+# Save keeps the work in GitHub without publishing, because each publish uses Netlify
+# credits. "Save and Publish" (the arrow beside Save) rebuilds the site, and everything
+# saved since the last publish goes live with it. Deleting always publishes.
 # Sign-in is by GitHub, through Netlify (Project configuration > Security > OAuth).
 
 backend:
   name: github
   repo: willie-bapn/bapn-website
   branch: main
+  skip_ci: true
   commit_messages:
     create: 'Admin: add {{collection}} "{{slug}}"'
     update: 'Admin: update {{collection}} "{{slug}}"'
