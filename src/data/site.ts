@@ -115,7 +115,10 @@ export const stats: Stat[] = content.stats;
 export const coaches: Coach[] = content.coaches as Coach[];
 export const programs: Program[] = content.programs as Program[];
 export const terms: Term[] = content.terms as Term[];
-export const camps: { name: string; groups: string; dates: string[] }[] = content.camps;
+// A camp with "open": false in content.json is full or closed: it disappears from the
+// Programmes page and the sign-up form. Set it back to true to reopen it.
+export const camps: { name: string; groups: string; dates: string[]; open?: boolean }[] =
+  content.camps.filter((c: { open?: boolean }) => c.open !== false);
 export const memberships: Memberships = content.memberships;
 export const testimonials: Testimonial[] = content.testimonials;
 export const partners: Partner[] = content.partners as Partner[];
