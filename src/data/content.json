@@ -676,19 +676,11 @@
   "camps": [
     {
       "name": "Camp A",
-      "groups": "JT1 to JT4, both levels combined",
+      "groups": "All levels: Advanced, Intermediate and Beginners",
       "open": true,
       "dates": [
         "4–8 January 2027",
         "11–15 January 2027"
-      ]
-    },
-    {
-      "name": "Camp B",
-      "groups": "JT3 and JT4",
-      "open": false,
-      "dates": [
-        "18–22 January 2027"
       ]
     }
   ]
